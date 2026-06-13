@@ -127,14 +127,14 @@ export const metadata: Metadata = {
     "web development showcase",
   ],
   alternates: {
-    canonical: "./crafts",
+    canonical: "/crafts",
   },
   openGraph: {
     title: "Crafts - Interactive Experiments & Code Demos",
     description:
       "Explore my interactive experiments, code demonstrations, and creative coding projects.",
     type: "website",
-    url: "./crafts",
+    url: "/crafts",
   },
 };
 

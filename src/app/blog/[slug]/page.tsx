@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import BlogHeader from "@/components/blog-header";
 import { getBlogPostList, loadBlogPost } from "@/lib/file-helper";
 import components from "@/lib/mdx-components";
+import type { PostMetadata } from "@/types";
+
+const SITE_URL = "https://juliorafre.com";
 
 export async function generateStaticParams() {
   // Evaluate this generateStaticParams function is needed?
@@ -16,51 +20,50 @@ export const generateMetadata = async ({
   params,
 }: {
   params: Promise<{ slug: string }>;
-}) => {
+}): Promise<Metadata> => {
   const { slug } = await params;
   const { frontmatter } = await loadBlogPost(slug);
+  const post = frontmatter as PostMetadata & { lastModified?: string };
 
   return {
-    title: `${frontmatter.title} • Julio Ramirez`,
-    description: frontmatter.abstract,
+    title: `${post.title} • Julio Ramirez`,
+    description: post.abstract,
     authors: [
       {
-        name: frontmatter.author,
-        url: "https://www.juliorafre.com/about",
+        name: post.author,
+        url: `${SITE_URL}/about`,
       },
     ],
-    creator: frontmatter.author,
+    creator: post.author,
     publisher: "Julio Ramirez",
     keywords: [
-      ...(frontmatter.tags || []),
+      ...(post.tags || []),
       "frontend development",
       "web development",
       "julio ramirez",
-      `${frontmatter.type} article`,
+      `${post.type} article`,
     ],
-    publishedTime: frontmatter.publishedOn,
-    modifiedTime: frontmatter.lastModified || frontmatter.publishedOn,
     alternates: {
-      canonical: `./blog/${slug}`,
+      canonical: `/blog/${slug}`,
     },
     openGraph: {
-      title: frontmatter.title,
-      description: frontmatter.abstract,
+      title: post.title,
+      description: post.abstract,
       type: "article",
-      url: `./blog/${slug}`,
+      url: `/blog/${slug}`,
       siteName: "Julio Ramirez Journal",
       locale: "en_US",
-      publishedTime: frontmatter.publishedOn,
-      modifiedTime: frontmatter.lastModified || frontmatter.publishedOn,
-      authors: [frontmatter.author],
-      section: frontmatter.type === "journal" ? "Journal" : "Blog",
-      tags: frontmatter.tags,
+      publishedTime: post.publishedOn,
+      modifiedTime: post.lastModified || post.publishedOn,
+      authors: [post.author],
+      section: post.type === "journal" ? "Journal" : "Blog",
+      tags: post.tags,
     },
     robots: {
-      index: frontmatter.published !== false,
+      index: post.published !== false,
       follow: true,
       googleBot: {
-        index: frontmatter.published !== false,
+        index: post.published !== false,
         follow: true,
         "max-snippet": -1,
         "max-image-preview": "large",
@@ -77,6 +80,7 @@ const BlogPostPage = async ({
 }) => {
   const { slug } = await params;
   const { frontmatter, content } = await loadBlogPost(slug);
+  const post = frontmatter as PostMetadata & { lastModified?: string };
   const {
     title,
     abstract,
@@ -86,10 +90,40 @@ const BlogPostPage = async ({
     published,
     slug: postSlug,
     type,
-  } = frontmatter;
+  } = post;
+
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description: abstract,
+    image: `${SITE_URL}/opengraph-image.png`,
+    datePublished: publishedOn,
+    dateModified: post.lastModified || publishedOn,
+    keywords: tags?.join(", "),
+    author: {
+      "@type": "Person",
+      name: author,
+      url: `${SITE_URL}/about`,
+    },
+    publisher: {
+      "@type": "Person",
+      name: "Julio Ramirez",
+      url: SITE_URL,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blog/${slug}`,
+    },
+  };
 
   return (
     <article className="mx-auto mt-10 w-full md:mt-6">
+      <script
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD structured data, not user input
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        type="application/ld+json"
+      />
       {/* Header */}
       <BlogHeader
         abstract={abstract}

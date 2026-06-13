@@ -52,8 +52,10 @@ const kalam = Kalam({
   weight: ["400", "700"],
 });
 
+const SITE_URL = "https://juliorafre.com";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.juliorafre.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Julio Ramirez | Software Engineer focused on Frontend",
     template: "%s | Julio Ramirez",
@@ -75,7 +77,7 @@ export const metadata: Metadata = {
     "chile developer",
     "remote frontend developer",
   ],
-  authors: [{ name: "Julio Ramirez", url: "https://www.juliorafre.com" }],
+  authors: [{ name: "Julio Ramirez", url: SITE_URL }],
   creator: "Julio Ramirez",
   publisher: "Julio Ramirez",
   alternates: {
@@ -110,17 +112,26 @@ export const metadata: Metadata = {
     title: "Julio Ramirez | Software Engineer focused on Frontend",
     description:
       "I am Julio Ramirez, a Frontend Engineer specialized in React, TypeScript, and modern web architectures. I design user-centered products with fluid interfaces and interactions. Currently, I explore motion design using GSAP and Three.js to take digital experiences to the next level.",
-    url: "https://www.juliorafre.com",
+    url: SITE_URL,
     siteName: "Julio Ramirez | Software Engineer focused on Frontend",
-    locale: "es_US",
+    locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://juliorafre.com/opengraph-image.png",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Julio Ramirez | Software Engineer focused on Frontend",
+    description:
+      "I am Julio Ramirez, a Frontend Engineer specialized in React, TypeScript, and modern web architectures. I design user-centered products with fluid interfaces and interactions. Currently, I explore motion design using GSAP and Three.js to take digital experiences to the next level.",
+    site: "@juliorafre",
+    creator: "@juliorafre",
+    images: ["/twitter-image.png"],
   },
 };
 
@@ -128,6 +139,31 @@ export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F7F7F7" },
     { media: "(prefers-color-scheme: dark)", color: "#181818" },
+  ],
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Julio Ramirez",
+  url: SITE_URL,
+  image: `${SITE_URL}/opengraph-image.png`,
+  jobTitle: "Frontend Engineer",
+  description:
+    "Frontend Engineer specialized in React, TypeScript, and modern web architectures, exploring motion design with GSAP and Three.js.",
+  sameAs: [
+    "https://github.com/juliorafre",
+    "https://x.com/juliorafre",
+    "https://www.linkedin.com/in/juliorafre/",
+  ],
+  knowsAbout: [
+    "Frontend Development",
+    "React",
+    "TypeScript",
+    "Next.js",
+    "GSAP",
+    "Three.js",
+    "Motion Design",
   ],
 };
 
@@ -142,6 +178,11 @@ export default function RootLayout({
         className={`${instrumentSerif.variable} ${crimsonPro.variable} ${inter.variable} ${jetBrainsMono.variable} ${amaticSC.variable} ${kalam.variable} grid grid-rows-[auto_1fr_auto] overflow-y-scroll bg-[#F7F7F7] pb-15 font-inter antialiased md:pb-0 dark:bg-background-dark`}
       >
         {/*  <LenisInit /> */}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD structured data, not user input
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          type="application/ld+json"
+        />
         <Header />
         <main className="relative min-h-dvh min-w-0 md:min-h-max">
           {children}

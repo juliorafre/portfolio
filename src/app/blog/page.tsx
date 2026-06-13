@@ -20,10 +20,10 @@ export const metadata: Metadata = {
     "web technology insights",
   ],
   alternates: {
-    canonical: "./blog",
+    canonical: "/blog",
     types: {
       "application/rss+xml": [
-        { url: "./feed.xml", title: "Julio Ramirez Journal RSS Feed" },
+        { url: "/feed.xml", title: "Julio Ramirez Journal RSS Feed" },
       ],
     },
   },

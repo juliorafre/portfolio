@@ -18,14 +18,14 @@ export const metadata: Metadata = {
     "frontend engineer experience",
   ],
   alternates: {
-    canonical: "./about",
+    canonical: "/about",
   },
   openGraph: {
     title: "About me - Julio Ramirez",
     description:
       "Learn about Julio Ramirez, Frontend Engineer specialized in React, TypeScript, and modern web architectures. Discover my background, experience, and passion for creating impactful user-centric products.",
     type: "profile",
-    url: "./about",
+    url: "/about",
   },
   robots: {
     index: true,

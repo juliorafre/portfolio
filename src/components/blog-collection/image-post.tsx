@@ -1,6 +1,8 @@
 import Image, { type ImageProps } from "next/image";
 
-const ImagePost = (props: ImageProps) => {
+const ImagePost = ({ width, height, ...props }: ImageProps) => {
+  const hasDimensions = width != null && height != null;
+
   return (
     <section className="image-content wide relative aspect-[calc(3/2)/1] w-full overflow-hidden rounded-xl border border-black/10 shadow-xl">
       <div className="absolute top-0 left-0 h-full w-full">
@@ -8,8 +10,8 @@ const ImagePost = (props: ImageProps) => {
           {...props}
           alt={props.alt}
           className="block h-full w-full object-cover object-center"
-          height={props.height}
-          width={props.width}
+          sizes="(max-width: 768px) 100vw, 768px"
+          {...(hasDimensions ? { width, height } : { fill: true })}
         />
       </div>
       <div
