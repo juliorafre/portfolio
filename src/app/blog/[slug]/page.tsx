@@ -103,7 +103,11 @@ const BlogPostPage = async ({
       />
       {/* Content */}
       <div className="post-content">
-        <MDXRemote components={components} source={content} />
+        <MDXRemote
+          components={components}
+          options={{ blockJS: false }}
+          source={content}
+        />
       </div>
     </article>
   );
