@@ -102,6 +102,7 @@
   --font-amatic-sc: var(--font-amatic-sc), cursive;
   --font-kalam: var(--font-kalam), cursive;
   --font-jetbrains-mono: var(--font-jetbrains-mono), monospace;
+  --font-display: var(--font-inter), sans-serif;
 
   --color-background-dark: var(--background-dark);
 
@@ -378,7 +379,7 @@
 /* ----------------------------------------------------------------------------- */
 
 @utility post-header {
-  @apply mx-auto w-full max-w-3xl px-6;
+  @apply mx-auto w-full max-w-2xl px-6;
 }
 
 @utility post-content {
@@ -386,7 +387,7 @@
 }
 
 .post-content > *:not(.wide):not(.full-wide) {
-  @apply mx-auto w-full max-w-3xl;
+  @apply mx-auto w-full max-w-2xl;
 }
 
 .post-content > .wide {
