@@ -27,7 +27,7 @@ const ImagePreview = () => {
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 place-items-center md:gap-8 rounded-lg border bg-white dark:bg-neutral-800 p-4 md:p-10">
-        <div className="bg-[#F5F0E4] rounded-lg overflow-hidden md:block hidden">
+        <div className="bg-[#F5F0E4] rounded-lg shadow overflow-hidden md:block hidden">
           <ImageWrapper
             key="robot"
             alt="robot"

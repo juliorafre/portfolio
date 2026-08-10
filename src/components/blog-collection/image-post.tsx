@@ -4,7 +4,7 @@ const ImagePost = ({ width, height, ...props }: ImageProps) => {
   const hasDimensions = width != null && height != null;
 
   return (
-    <section className="image-content wide relative aspect-[calc(3/2)/1] w-full overflow-hidden rounded-xl border border-black/10 shadow-xl">
+    <section className="image-content wide relative aspect-[calc(3/2)/1] w-full overflow-hidden rounded-xl border border-black/10 shadow-xl dark:border-white/10">
       <div className="absolute top-0 left-0 h-full w-full">
         <Image
           {...props}
@@ -25,7 +25,6 @@ const ImagePost = ({ width, height, ...props }: ImageProps) => {
           position: "absolute",
           top: 0,
           width: "100%",
-          willChange: "transform",
         }}
       />
     </section>

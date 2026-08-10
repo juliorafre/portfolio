@@ -47,7 +47,7 @@ const ImageRevealShadersPage = () => {
       <div className="-translate-x-1/2 absolute bottom-7 left-1/2 z-50 flex items-center gap-4 text-nowrap max-sm:bottom-44">
         <button
           type="button"
-          className="rounded-md bg-neutral-800 px-4 py-2 text-sm text-white"
+          className="rounded-md bg-neutral-800 px-4 py-2 text-sm text-white transition-[background-color,scale] hover:bg-neutral-700 active:scale-[0.96]"
           onClick={handleReveal}
         >
           Show/hide

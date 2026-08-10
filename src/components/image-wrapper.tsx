@@ -131,13 +131,13 @@ const ImageWrapper = ({
           />
           <motion.button
             className={cn(
-              "absolute top-3 right-3 cursor-pointer rounded-full bg-white/50 p-2 md:p-2.5 opacity-100 scale-100 md:scale-50 md:opacity-0 shadow-md backdrop-blur-2xl transition-all duration-250 group-hover:opacity-100 group-hover:scale-100",
+              "absolute top-3 right-3 cursor-pointer rounded-full bg-white/50 p-2 md:p-2.5 opacity-100 md:opacity-0 shadow-md backdrop-blur-2xl transition-opacity duration-250 group-hover:opacity-100",
               buttonClassName,
             )}
             onClick={handleOpen}
             type="button"
             whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
+            whileTap={{ scale: 0.96 }}
           >
             <Maximize2Icon className="size-4 text-black" />
           </motion.button>
@@ -186,7 +186,7 @@ const ImageWrapper = ({
                       animate={{ opacity: 1, transition: { delay: 0.3 } }}
                       exit={{ opacity: 0, transition: { duration: 0.15 } }}
                       whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
+                      whileTap={{ scale: 0.96 }}
                     >
                       <XIcon className="size-6 text-black" />
                     </motion.button>

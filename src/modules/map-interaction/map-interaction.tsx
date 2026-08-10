@@ -46,6 +46,7 @@ const MapInteraction = () => {
             exit={{ filter: "blur(4px)" }}
             layout
             layoutId="map-interaction"
+            whileTap={{ scale: 0.96 }}
             onClick={() => {
               prefetchMap();
               toggle();
@@ -91,11 +92,11 @@ const MapInteraction = () => {
           >
             <button
               type="button"
-              className="absolute top-0 right-0 z-30 mt-2 mr-2 rounded-full bg-white/70 p-2 shadow-sm backdrop-blur-sm transition-colors hover:bg-slate-100"
+              className="absolute top-0 right-0 z-30 mt-2 mr-2 rounded-full bg-white/70 p-2 shadow-sm backdrop-blur-sm transition-[background-color,scale] hover:bg-slate-100 active:scale-[0.96]"
               id="button-close-map"
               onClick={toggle}
             >
-              <XIcon className="text-gray-500" size={20} strokeWidth={4} />
+              <XIcon className="text-gray-500" size={20} strokeWidth={2} />
             </button>
 
             {/* <img src="/images/map.png" alt="map-interaction" className="w-full h-full object-cover" /> */}

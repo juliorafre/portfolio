@@ -19,21 +19,8 @@ const Mapbox = ({ onLoad }: MapboxProps) => {
       }}
       mapboxAccessToken={process.env.NEXT_PUBLIC_MAPBOX_API_KEY}
       mapStyle="mapbox://styles/mapbox/standard"
-      onIdle={() => {
-        console.log("map idle");
-      }}
       onLoad={() => {
-        console.log("map loaded");
         onLoad?.();
-      }}
-      onMove={(e) => {
-        console.log(e.viewState);
-      }}
-      onRemove={() => {
-        console.log("map removed");
-      }}
-      onRender={() => {
-        console.log("map rendered");
       }}
       reuseMaps
       style={{ width: 300, height: 300 }}
