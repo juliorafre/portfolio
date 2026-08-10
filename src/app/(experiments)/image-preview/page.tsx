@@ -14,7 +14,7 @@ const ImagePreview = () => {
           primitive. Inspired in the component of{" "}
           <a
             href="https://x.com/jakubkrehel"
-            className="text-black underline"
+            className="text-foreground underline"
             target="_blank"
             rel="noreferrer noopener"
           >
@@ -38,7 +38,7 @@ const ImagePreview = () => {
             priority
             placeholder="blur"
           />
-          <div className="px-4 py-2 font-instrument-serif text-muted-foreground flex items-center justify-between">
+          <div className="px-4 py-2 font-instrument-serif text-neutral-600 flex items-center justify-between">
             <h3>Claude - Employee of the month</h3>
             <span>#975</span>
           </div>
@@ -54,7 +54,7 @@ const ImagePreview = () => {
             priority
             placeholder="blur"
           />
-          <div className="px-4 py-2 flex items-center text-muted-foreground font-instrument-serif justify-between">
+          <div className="px-4 py-2 flex items-center text-neutral-600 font-instrument-serif justify-between">
             <h3>Me</h3>
             <span>#865</span>
           </div>

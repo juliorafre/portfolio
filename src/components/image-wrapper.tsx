@@ -1,7 +1,7 @@
 "use client";
 
 import { Maximize2Icon, XIcon } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Image, { type ImageProps } from "next/image";
 import { Dialog } from "radix-ui";
 import { useCallback, useMemo, useState } from "react";
@@ -112,7 +112,7 @@ const ImageWrapper = ({
   }
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div className={wrapperClassName}>
         <motion.div
           layoutId={containerId}
@@ -136,10 +136,11 @@ const ImageWrapper = ({
             )}
             onClick={handleOpen}
             type="button"
+            aria-label="Expand image"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.96 }}
           >
-            <Maximize2Icon className="size-4 text-black" />
+            <Maximize2Icon aria-hidden className="size-4 text-black" />
           </motion.button>
         </motion.div>
       </div>
@@ -182,13 +183,14 @@ const ImageWrapper = ({
                       className="absolute top-4 right-4 cursor-pointer border border-white/15 rounded-full bg-white/50 p-2 shadow-md backdrop-blur-2xl z-10"
                       onClick={handleClose}
                       type="button"
+                      aria-label="Close preview"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1, transition: { delay: 0.3 } }}
                       exit={{ opacity: 0, transition: { duration: 0.15 } }}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.96 }}
                     >
-                      <XIcon className="size-6 text-black" />
+                      <XIcon aria-hidden className="size-6 text-black" />
                     </motion.button>
                   </Dialog.Close>
                   <MotionImage
@@ -208,7 +210,7 @@ const ImageWrapper = ({
           )}
         </AnimatePresence>
       </Dialog.Root>
-    </>
+    </MotionConfig>
   );
 };
 
