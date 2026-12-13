@@ -198,9 +198,9 @@ const FiniteCanvas = () => {
     >
       <div className="absolute z-20 bottom-0 left-0 w-full h-[100px] md:block hidden">
         <div className="container mx-auto size-full flex justify-center items-center px-4 md:px-0">
-          <Link href="/crafts" className="text-black">
+          <Link href="/" className="text-black">
             <Button variant="outline" className="cursor-pointer">
-              Back to Crafts
+              Back home
             </Button>
           </Link>
         </div>

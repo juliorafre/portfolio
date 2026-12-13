@@ -4,7 +4,9 @@
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
+import { siteConfig } from "@/app/siteConfig";
 import { cn } from "@/lib";
+import type { NavigationLink } from "@/types";
 import { NavLinks } from "./nav-links";
 
 const MobileWrapper = ({
@@ -45,6 +47,11 @@ const MobileWrapper = ({
   );
 };
 
+const hasMobileNavLinks = siteConfig.baseLinks.some(
+  (link: NavigationLink) =>
+    link.isVisible && link.url !== "/" && !link.isComingSoon,
+);
+
 export const MobileHeader = () => {
   return (
     <div className="fixed bottom-0 left-1/2 z-[999] flex h-auto w-full translate-x-[-50%] items-center justify-between overflow-hidden px-8 py-4">
@@ -59,9 +66,11 @@ export const MobileHeader = () => {
           />
         </Link>
       </MobileWrapper>
-      <MobileWrapper className="col-span-2">
-        <NavLinks isMobile />
-      </MobileWrapper>
+      {hasMobileNavLinks && (
+        <MobileWrapper className="col-span-2">
+          <NavLinks isMobile />
+        </MobileWrapper>
+      )}
     </div>
   );
 };

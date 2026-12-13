@@ -184,7 +184,7 @@ export default function RootLayout({
           type="application/ld+json"
         />
         <Header />
-        <main className="relative min-h-dvh min-w-0 md:min-h-max">
+        <main className="relative row-start-2 min-h-dvh min-w-0 md:min-h-max">
           {children}
         </main>
         <Footer />

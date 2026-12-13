@@ -1,7 +1,19 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { DesktopHeader } from "./desktop-header";
 import { MobileHeader } from "./mobile-header";
 
+/** Single-page routes that already surface all content and need no navigation. */
+const ROUTES_WITHOUT_HEADER = new Set(["/"]);
+
 const Header = () => {
+  const pathname = usePathname();
+
+  if (ROUTES_WITHOUT_HEADER.has(pathname)) {
+    return null;
+  }
+
   return (
     <>
       <DesktopHeader />

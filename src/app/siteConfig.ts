@@ -20,7 +20,7 @@ export const siteConfig = {
     {
       url: "/about",
       label: "About",
-      isVisible: true,
+      isVisible: false,
       isComingSoon: false,
     },
     {
@@ -32,7 +32,7 @@ export const siteConfig = {
     {
       url: "/crafts",
       label: "Crafts",
-      isVisible: true,
+      isVisible: false,
       isComingSoon: false,
       paths: [
         {
@@ -65,7 +65,7 @@ export const siteConfig = {
     {
       url: "/blog",
       label: "Journal",
-      isVisible: true,
+      isVisible: false,
     },
   ],
 } as const satisfies SiteConfig;
