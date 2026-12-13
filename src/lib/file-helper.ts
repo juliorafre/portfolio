@@ -35,7 +35,8 @@ export const getBlogPostList = unstable_cache(
   },
   ["blog-post-list"],
   {
-    revalidate: 86_400, // Revalidate every day
+    // In dev, disable caching so MDX content edits show immediately; keep the daily cache in production.
+    revalidate: process.env.NODE_ENV === "production" ? 86_400 : 1,
     tags: ["blog-posts"],
   },
 );
@@ -51,7 +52,8 @@ export const loadBlogPost = unstable_cache(
   },
   ["blog-post"],
   {
-    revalidate: 86_400, // Revalidate every day
+    // In dev, disable caching so MDX content edits show immediately; keep the daily cache in production.
+    revalidate: process.env.NODE_ENV === "production" ? 86_400 : 1,
     tags: ["blog-posts"],
   },
 );
