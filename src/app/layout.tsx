@@ -132,6 +132,9 @@ export const metadata: Metadata = {
     creator: "@juliorafre",
     images: ["/twitter-image.png"],
   },
+  verification: {
+    other: { "msvalidate.01": "70C033242786AEABC0711FA439361D2B" },
+  },
 };
 
 export const viewport: Viewport = {
