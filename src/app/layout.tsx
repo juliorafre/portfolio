@@ -15,6 +15,7 @@ import Script from "next/script";
 import Footer from "@/components/footer";
 // import LenisInit from '@/components/lenis-init';
 import Header from "@/components/header";
+import { AUTHOR, SITE_URL } from "@/lib/seo";
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
@@ -52,7 +53,8 @@ const kalam = Kalam({
   weight: ["400", "700"],
 });
 
-const SITE_URL = "https://juliorafre.com";
+const DEFAULT_DESCRIPTION =
+  "Julio Ramirez is a Software Engineer focused on frontend web, based in Santiago, Chile. Portfolio of interactive crafts, journal posts and experience with React, TypeScript, Next.js, GSAP and Three.js.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -60,8 +62,7 @@ export const metadata: Metadata = {
     default: "Julio Ramirez | Software Engineer focused on Frontend",
     template: "%s | Julio Ramirez",
   },
-  description:
-    "I am Julio Ramirez, a Frontend Engineer specialized in React, TypeScript, and modern web architectures. I design user-centered products with fluid interfaces and interactions. Currently, I explore motion design using GSAP and Three.js to take digital experiences to the next level.",
+  description: DEFAULT_DESCRIPTION,
   keywords: [
     "frontend engineer",
     "react developer",
@@ -77,11 +78,11 @@ export const metadata: Metadata = {
     "chile developer",
     "remote frontend developer",
   ],
-  authors: [{ name: "Julio Ramirez", url: SITE_URL }],
+  applicationName: "Julio Ramirez",
+  authors: [{ name: AUTHOR.name, url: SITE_URL }],
   creator: "Julio Ramirez",
   publisher: "Julio Ramirez",
   alternates: {
-    canonical: "/",
     types: {
       "application/rss+xml": "/feed.xml",
     },
@@ -110,10 +111,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Julio Ramirez | Software Engineer focused on Frontend",
-    description:
-      "I am Julio Ramirez, a Frontend Engineer specialized in React, TypeScript, and modern web architectures. I design user-centered products with fluid interfaces and interactions. Currently, I explore motion design using GSAP and Three.js to take digital experiences to the next level.",
+    description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
-    siteName: "Julio Ramirez | Software Engineer focused on Frontend",
+    siteName: "Julio Ramirez",
     locale: "en_US",
     type: "website",
     images: [
@@ -127,8 +127,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Julio Ramirez | Software Engineer focused on Frontend",
-    description:
-      "I am Julio Ramirez, a Frontend Engineer specialized in React, TypeScript, and modern web architectures. I design user-centered products with fluid interfaces and interactions. Currently, I explore motion design using GSAP and Three.js to take digital experiences to the next level.",
+    description: DEFAULT_DESCRIPTION,
     site: "@juliorafre",
     creator: "@juliorafre",
     images: ["/twitter-image.png"],
@@ -139,31 +138,6 @@ export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F7F7F7" },
     { media: "(prefers-color-scheme: dark)", color: "#181818" },
-  ],
-};
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Julio Ramirez",
-  url: SITE_URL,
-  image: `${SITE_URL}/opengraph-image.png`,
-  jobTitle: "Frontend Engineer",
-  description:
-    "Frontend Engineer specialized in React, TypeScript, and modern web architectures, exploring motion design with GSAP and Three.js.",
-  sameAs: [
-    "https://github.com/juliorafre",
-    "https://x.com/juliorafre",
-    "https://www.linkedin.com/in/juliorafre/",
-  ],
-  knowsAbout: [
-    "Frontend Development",
-    "React",
-    "TypeScript",
-    "Next.js",
-    "GSAP",
-    "Three.js",
-    "Motion Design",
   ],
 };
 
@@ -178,11 +152,6 @@ export default function RootLayout({
         className={`${instrumentSerif.variable} ${crimsonPro.variable} ${inter.variable} ${jetBrainsMono.variable} ${amaticSC.variable} ${kalam.variable} grid grid-rows-[auto_1fr_auto] overflow-y-scroll bg-[#F7F7F7] pb-15 font-inter antialiased md:pb-0 dark:bg-background-dark`}
       >
         {/*  <LenisInit /> */}
-        <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD structured data, not user input
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-          type="application/ld+json"
-        />
         <Header />
         <main className="relative row-start-2 min-h-dvh min-w-0 md:min-h-max">
           {children}

@@ -15,7 +15,7 @@ const Hero = ({
     >
       <div className="flex items-baseline gap-x-2">
         <h1 className="inline-block align-top font-medium text-lg text-primary leading-tight">
-          Hi! I&apos;m <ImageToVideo /> Julio Ramirez Software Engineer focused
+          Hi! I&apos;m <ImageToVideo /> Julio Ramirez, Software Engineer focused
           on Frontend Web, <br /> based in Santiago, Chile
         </h1>
       </div>

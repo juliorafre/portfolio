@@ -3,9 +3,22 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import BlogHeader from "@/components/blog-header";
 import { getBlogPostList, loadBlogPost } from "@/lib/file-helper";
 import components from "@/lib/mdx-components";
+import {
+  AUTHOR,
+  absoluteUrl,
+  PERSON_ID,
+  SITE_URL,
+  WEBSITE_ID,
+} from "@/lib/seo";
 import type { PostMetadata } from "@/types";
 
-const SITE_URL = "https://juliorafre.com";
+const DEFAULT_IMAGE = absoluteUrl("/opengraph-image.png");
+
+/** First remote image in the MDX body, used as the post's social/structured-data image. */
+const getPostImage = (content: string) =>
+  content.match(
+    /src=["'](https:\/\/[^"']+\.(?:png|jpe?g|webp|gif))["']/i,
+  )?.[1] ?? DEFAULT_IMAGE;
 
 export async function generateStaticParams() {
   // Evaluate this generateStaticParams function is needed?
@@ -22,16 +35,17 @@ export const generateMetadata = async ({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> => {
   const { slug } = await params;
-  const { frontmatter } = await loadBlogPost(slug);
+  const { frontmatter, content } = await loadBlogPost(slug);
   const post = frontmatter as PostMetadata & { lastModified?: string };
+  const image = getPostImage(content);
 
   return {
-    title: `${post.title} • Julio Ramirez`,
+    title: post.title,
     description: post.abstract,
     authors: [
       {
         name: post.author,
-        url: `${SITE_URL}/about`,
+        url: SITE_URL,
       },
     ],
     creator: post.author,
@@ -51,13 +65,20 @@ export const generateMetadata = async ({
       description: post.abstract,
       type: "article",
       url: `/blog/${slug}`,
-      siteName: "Julio Ramirez Journal",
+      siteName: AUTHOR.name,
       locale: "en_US",
       publishedTime: post.publishedOn,
       modifiedTime: post.lastModified || post.publishedOn,
       authors: [post.author],
       section: post.type === "journal" ? "Journal" : "Blog",
       tags: post.tags,
+      images: [{ url: image, alt: post.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.abstract,
+      images: [image],
     },
     robots: {
       index: post.published !== false,
@@ -92,29 +113,30 @@ const BlogPostPage = async ({
     type,
   } = post;
 
+  const postUrl = absoluteUrl(`/blog/${slug}`);
+
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${postUrl}#article`,
+    url: postUrl,
     headline: title,
     description: abstract,
-    image: `${SITE_URL}/opengraph-image.png`,
+    image: getPostImage(content),
     datePublished: publishedOn,
     dateModified: post.lastModified || publishedOn,
     keywords: tags?.join(", "),
+    articleSection: type === "journal" ? "Journal" : "Blog",
+    inLanguage: "en-US",
     author: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: author,
-      url: `${SITE_URL}/about`,
-    },
-    publisher: {
-      "@type": "Person",
-      name: "Julio Ramirez",
       url: SITE_URL,
     },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/blog/${slug}`,
-    },
+    publisher: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
   };
 
   return (

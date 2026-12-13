@@ -1,6 +1,6 @@
 import { getBlogPostList } from "@/lib/file-helper";
+import { AUTHOR, SITE_URL } from "@/lib/seo";
 
-const SITE_URL = "https://juliorafre.com";
 const FEED_TITLE = "Julio Ramirez Journal";
 const FEED_DESCRIPTION =
   "Sharing my interests, experiments and thoughts on technology, design and art.";
@@ -35,6 +35,7 @@ export async function GET(): Promise<Response> {
       <link>${SITE_URL}/blog/${post.slug}</link>
       <guid isPermaLink="true">${SITE_URL}/blog/${post.slug}</guid>
       <description>${escapeXml(post.abstract)}</description>
+      <author>${AUTHOR.email} (${escapeXml(post.author)})</author>
       <pubDate>${new Date(post.publishedOn).toUTCString()}</pubDate>
       ${(post.tags || []).map((tag) => `<category>${escapeXml(tag)}</category>`).join("")}
     </item>`,
