@@ -4,13 +4,15 @@ import type { ReactNode } from "react";
 import { AnimationOrchestrator } from "@/components/animations/animation-orchestrator";
 import CustomLink from "@/components/custom-link";
 import Hero from "@/components/hero";
-import { RRSSLink } from "@/components/rrss-link";
+import HomeContact from "@/components/home-contact";
+import { EmailPill, RRSSLink } from "@/components/rrss-link";
 import { getBlogPostList } from "@/lib/file-helper";
 import {
   AUTHOR,
   absoluteUrl,
   PERSON_ID,
   SITE_URL,
+  SOCIAL_PROFILES,
   WEBSITE_ID,
 } from "@/lib/seo";
 import { experiences } from "@/modules/about/data";
@@ -113,7 +115,7 @@ export default async function Home() {
 
   return (
     <AnimationOrchestrator
-      className="main-container flex flex-col gap-14 py-10"
+      className="main-container flex flex-col gap-14 pt-10 pb-0"
       sessionKey="homePageAnimation"
     >
       <script
@@ -124,22 +126,13 @@ export default async function Home() {
       <div className="flex flex-col gap-6">
         <Hero className="orchestration-element stagger-0" />
 
-        <div className="orchestration-element stagger-1 flex flex-wrap items-center gap-3">
-          <RRSSLink href="mailto:juliorafre@gmail.com" platform="email">
-            Email
-          </RRSSLink>
-          <RRSSLink href="https://github.com/juliorafre" platform="rrss">
-            GitHub
-          </RRSSLink>
-          <RRSSLink href="https://x.com/juliorafre" platform="rrss">
-            X
-          </RRSSLink>
-          <RRSSLink
-            href="https://www.linkedin.com/in/juliorafre/"
-            platform="rrss"
-          >
-            LinkedIn
-          </RRSSLink>
+        <div className="orchestration-element stagger-1 flex flex-wrap items-center gap-3 max-sm:gap-x-2.5">
+          <EmailPill email={AUTHOR.email} />
+          {Object.entries(SOCIAL_PROFILES).map(([name, href]) => (
+            <RRSSLink href={href} key={name}>
+              {name}
+            </RRSSLink>
+          ))}
         </div>
 
         {bookReading && (
@@ -242,6 +235,7 @@ export default async function Home() {
           })}
         </ul>
       </Section>
+      <HomeContact />
     </AnimationOrchestrator>
   );
 }
