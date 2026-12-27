@@ -5,7 +5,7 @@ import { AnimationOrchestrator } from "@/components/animations/animation-orchest
 import CustomLink from "@/components/custom-link";
 import Hero from "@/components/hero";
 import HomeContact from "@/components/home-contact";
-import { RRSSLink } from "@/components/rrss-link";
+import { EmailPill, RRSSLink } from "@/components/rrss-link";
 import { getBlogPostList } from "@/lib/file-helper";
 import {
   AUTHOR,
@@ -127,11 +127,9 @@ export default async function Home() {
         <Hero className="orchestration-element stagger-0" />
 
         <div className="orchestration-element stagger-1 flex flex-wrap items-center gap-3">
-          <RRSSLink href={`mailto:${AUTHOR.email}`} platform="email">
-            Email
-          </RRSSLink>
+          <EmailPill email={AUTHOR.email} />
           {Object.entries(SOCIAL_PROFILES).map(([name, href]) => (
-            <RRSSLink href={href} key={name} platform="rrss">
+            <RRSSLink href={href} key={name}>
               {name}
             </RRSSLink>
           ))}

@@ -26,12 +26,7 @@ export default function HomeContact() {
       <CopyEmail email={AUTHOR.email} />
       <div className="flex flex-wrap items-center gap-3">
         {profiles.map((name) => (
-          <RRSSLink
-            href={SOCIAL_PROFILES[name]}
-            key={name}
-            platform="rrss"
-            size="large"
-          >
+          <RRSSLink href={SOCIAL_PROFILES[name]} key={name} size="large">
             {name}
           </RRSSLink>
         ))}

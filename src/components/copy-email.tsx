@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-interface CopyEmailProps {
+export interface CopyEmailProps {
   email: string;
 }
 
-export default function CopyEmail({ email }: CopyEmailProps) {
+export function useCopyEmail(email: string) {
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
 
   useEffect(() => {
@@ -24,6 +24,12 @@ export default function CopyEmail({ email }: CopyEmailProps) {
       setStatus("error");
     }
   }
+
+  return { status, copyEmail };
+}
+
+export default function CopyEmail({ email }: CopyEmailProps) {
+  const { status, copyEmail } = useCopyEmail(email);
 
   return (
     <div className="max-w-full">
