@@ -1,17 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import type { ProjectItemProps } from "@/modules/crafts/project-item";
-
-type CraftCardProps = Pick<
-  ProjectItemProps,
-  | "href"
-  | "title"
-  | "year"
-  | "mediaType"
-  | "mediaSrc"
-  | "mediaAlt"
-  | "projectType"
->;
 
 /**
  * Media-first craft tile: large frame with a single-line `Title / Status Year` caption.
@@ -21,23 +11,31 @@ const CraftCard = ({
   title,
   year,
   mediaType,
-  mediaSrc,
+  mediaSrc: Media,
+  featured,
   mediaAlt,
   projectType = "demo",
-}: CraftCardProps) => {
+}: ProjectItemProps) => {
   const isLinked = href.length > 0;
   const status = projectType === "none" ? "Soon" : "Demo";
 
   const content = (
     <>
-      <div className="relative aspect-wide overflow-hidden rounded-xl bg-neutral-100 outline outline-1 -outline-offset-1 outline-black/5 dark:bg-neutral-900 dark:outline-white/10">
-        {mediaType === "image" ? (
+      <div
+        className={cn(
+          "relative aspect-wide overflow-hidden rounded-xl bg-neutral-100 outline outline-1 -outline-offset-1 outline-black/5 dark:bg-neutral-900 dark:outline-white/10",
+          featured && "md:aspect-[3/1]",
+        )}
+      >
+        {mediaType === "component" ? (
+          <Media />
+        ) : mediaType === "image" ? (
           <Image
             alt={mediaAlt ?? title}
             className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02]"
             fill
             sizes="(max-width: 768px) 100vw, 384px"
-            src={mediaSrc}
+            src={Media}
           />
         ) : (
           <video
@@ -48,7 +46,7 @@ const CraftCard = ({
             muted
             playsInline
             preload="metadata"
-            src={mediaSrc}
+            src={Media}
           />
         )}
       </div>

@@ -162,7 +162,10 @@ export default async function Home() {
       >
         <ul className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-2">
           {projectsList.map((project) => (
-            <li key={project.title}>
+            <li
+              className={project.featured ? "md:col-span-2" : undefined}
+              key={project.title}
+            >
               <CraftCard {...project} />
             </li>
           ))}

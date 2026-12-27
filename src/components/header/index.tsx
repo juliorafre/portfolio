@@ -5,7 +5,7 @@ import { DesktopHeader } from "./desktop-header";
 import { MobileHeader } from "./mobile-header";
 
 /** Single-page routes that already surface all content and need no navigation. */
-const ROUTES_WITHOUT_HEADER = new Set(["/"]);
+const ROUTES_WITHOUT_HEADER = new Set(["/", "/thermal-heatmap"]);
 
 const Header = () => {
   const pathname = usePathname();

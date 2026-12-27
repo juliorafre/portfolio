@@ -46,6 +46,12 @@ type Experiment = {
 };
 
 export const experiments = {
+  "/thermal-heatmap": {
+    title: "Thermal Heatmap",
+    description:
+      "An interactive SVG heatmap on the Kyoki wordmark. Edit the thermal palette, diffusion, waves, pointer response and GSAP intro.",
+    tags: ["svg", "gsap", "motion"],
+  },
   "/finite-canvas": {
     title: "Finite Canvas",
     description:
