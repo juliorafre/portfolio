@@ -7,6 +7,12 @@ export const SITE_URL = siteConfig.url;
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
+export const SOCIAL_PROFILES = {
+  GitHub: "https://github.com/juliorafre",
+  X: "https://x.com/juliorafre",
+  LinkedIn: "https://www.linkedin.com/in/juliorafre/",
+} as const;
+
 export const AUTHOR = {
   name: "Julio Ramirez",
   alternateName: "Julio Ramirez De Freitas",
@@ -16,11 +22,7 @@ export const AUTHOR = {
   location: "Santiago, Chile",
   summary:
     "Software Engineer focused on frontend web, based in Santiago, Chile. Builds performant, interactive products with React, TypeScript and Next.js, and explores motion design with GSAP, Motion and Three.js.",
-  sameAs: [
-    "https://github.com/juliorafre",
-    "https://x.com/juliorafre",
-    "https://www.linkedin.com/in/juliorafre/",
-  ],
+  sameAs: Object.values(SOCIAL_PROFILES),
   knowsAbout: [
     "Frontend Development",
     "React",
