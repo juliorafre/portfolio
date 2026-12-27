@@ -1,3 +1,4 @@
+import { HeatmapPreview } from "@/modules/thermal-heatmap/thermal-logo";
 import type { ComponentItemType } from "@/types/crafts";
 import type { ProjectItemProps } from "./project-item";
 
@@ -65,6 +66,16 @@ export const craftComponents: ComponentItemType[] = [
 ];
 
 export const projectsList: ProjectItemProps[] = [
+  {
+    href: "/thermal-heatmap",
+    title: "Thermal Heatmap",
+    mediaType: "component",
+    mediaSrc: HeatmapPreview,
+    featured: true,
+    year: 2026,
+    description:
+      "Explore thermal diffusion on the Kyoki wordmark. Tune the palette, waves and pointer response in real time.",
+  },
   {
     href: "",
     mediaSrc:

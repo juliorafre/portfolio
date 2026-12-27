@@ -46,16 +46,7 @@ const PlaygroundPage = () => {
       </div>
       <section className="orchestration-element stagger-1 -mx-2 grid w-[100%+0.5rem] grid-cols-1 gap-4 md:grid-cols-2 md:gap-2">
         {projectsList.map((project) => (
-          <ProjectItem
-            description={project.description}
-            href={project.href}
-            key={project.href}
-            mediaSrc={project.mediaSrc}
-            mediaType={project.mediaType}
-            projectType={project.projectType}
-            title={project.title}
-            year={project.year}
-          />
+          <ProjectItem {...project} key={project.title} />
         ))}
       </section>
       {/* Components */}

@@ -1,18 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ComponentType } from "react";
 import { cn } from "@/lib";
 import ProjectBadge from "./project-badge";
 
-export interface ProjectItemProps {
+interface ProjectInfo {
   href: string;
   title: string;
   year: number;
   description: string;
-  mediaType: "image" | "video";
-  mediaSrc: string;
+  featured?: boolean;
   mediaAlt?: string;
   projectType?: "demo" | "none";
 }
+
+export type ProjectItemProps = ProjectInfo &
+  (
+    | { mediaType: "image" | "video"; mediaSrc: string }
+    | { mediaType: "component"; mediaSrc: ComponentType }
+  );
 
 const ProjectItem = ({
   href,
@@ -20,7 +26,8 @@ const ProjectItem = ({
   year,
   description,
   mediaType,
-  mediaSrc,
+  mediaSrc: Media,
+  featured,
   mediaAlt,
   projectType = "demo",
 }: ProjectItemProps) => {
@@ -36,6 +43,7 @@ const ProjectItem = ({
     <Link
       className={cn(
         "group relative flex w-full flex-col overflow-hidden rounded-3xl bg-white p-3 md:bg-transparent dark:bg-neutral-800",
+        featured && "md:col-span-2",
         href.length === 0 ? "cursor-auto" : "cursor-pointer",
       )}
       href={href}
@@ -44,15 +52,22 @@ const ProjectItem = ({
         aria-hidden
         className="absolute inset-0 top-0 left-0 z-10 scale-95 transform rounded-3xl bg-white opacity-0 transition-all duration-150 ease-out group-hover:scale-100 group-hover:opacity-100 dark:bg-neutral-800"
       />
-      <div className="relative z-20 order-1 aspect-wide overflow-hidden rounded-2xl border bg-neutral-100">
+      <div
+        className={cn(
+          "relative z-20 order-1 aspect-wide overflow-hidden rounded-2xl border bg-neutral-100",
+          featured && "md:aspect-[3/1]",
+        )}
+      >
         {renderBadge}
-        {mediaType === "image" ? (
+        {mediaType === "component" ? (
+          <Media />
+        ) : mediaType === "image" ? (
           <Image
             alt={customAlt}
             className="object-cover"
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            src={mediaSrc}
+            src={Media}
           />
         ) : (
           <video
@@ -61,7 +76,7 @@ const ProjectItem = ({
             loop
             muted
             playsInline
-            src={mediaSrc}
+            src={Media}
           />
         )}
       </div>
