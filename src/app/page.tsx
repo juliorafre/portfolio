@@ -126,7 +126,7 @@ export default async function Home() {
       <div className="flex flex-col gap-6">
         <Hero className="orchestration-element stagger-0" />
 
-        <div className="orchestration-element stagger-1 flex flex-wrap items-center gap-3">
+        <div className="orchestration-element stagger-1 flex flex-wrap items-center gap-3 max-sm:gap-x-2.5">
           <EmailPill email={AUTHOR.email} />
           {Object.entries(SOCIAL_PROFILES).map(([name, href]) => (
             <RRSSLink href={href} key={name}>

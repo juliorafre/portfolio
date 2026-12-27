@@ -35,7 +35,7 @@ export function EmailPill({ email }: CopyEmailProps) {
       >
         <PillContent>
           Email
-          <Icon aria-hidden="true" className="ml-0.5" size={14} />
+          <Icon aria-hidden="true" className="ml-1.5" size={14} />
         </PillContent>
       </motion.button>
       <output className={status === "error" ? "mt-1 block text-sm" : "sr-only"}>
