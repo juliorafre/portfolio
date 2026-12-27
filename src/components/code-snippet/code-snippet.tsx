@@ -1,19 +1,25 @@
 import { Code } from "bright";
-import CodeBlock from "@/components/codeblock";
+import type { ReactElement } from "react";
 import styles from "./code-snippet.module.css";
+import CopySnippet from "./copy-snippet";
 import theme from "./theme.js";
 
-// biome-ignore lint/suspicious/noExplicitAny: is needed
-const CodeSnippet = (props: any) => {
-  // return <CodeBlock code={props.children.props.children} />;
-  // return <Code {...props} className={styles.wrapper} theme={theme} />;
+interface CodeSnippetProps {
+  children: ReactElement<{ children: string; className?: string }>;
+}
+
+export default function CodeSnippet({ children }: CodeSnippetProps) {
+  const language = children.props.className?.replace("language-", "") ?? "text";
+
   return (
-    <div className="flex flex-col gap-y-10">
-      <CodeBlock code={props.children.props.children} />
-      <hr className="border-border" />
-      <Code {...props} className={styles.wrapper} theme={theme} />
+    <div className={styles.wrapper}>
+      <div className="flex items-center justify-between border-white/10 border-b px-4 py-2 text-sm text-zinc-300">
+        <span className="font-jetbrains-mono text-xs uppercase">
+          {language}
+        </span>
+        <CopySnippet code={children.props.children} />
+      </div>
+      <Code theme={theme}>{children}</Code>
     </div>
   );
-};
-
-export default CodeSnippet;
+}
