@@ -60,15 +60,23 @@ body:has(.studio) {
 .title {
   margin-left: 24px;
   justify-self: start;
-  padding-right: 18px;
   gap: 6px;
 }
 .title h1 {
   font-weight: 600;
   letter-spacing: -0.025em;
 }
-.title a {
+.title a:first-child {
   width: 38px;
+}
+.title .tutorial {
+  margin-left: 6px;
+  padding: 0 12px;
+  font-size: 13px;
+  background: var(--surface);
+}
+.title .tutorial:hover {
+  background: var(--line);
 }
 .tools {
   justify-self: center;
@@ -332,6 +340,12 @@ body:has(.studio) {
 @media (max-width: 800px) and (orientation: portrait) {
   .panel footer {
     padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 580px) and (orientation: landscape) {
+  .title .tutorial {
+    padding: 0 8px;
+    margin-left: 0;
   }
 }
 @media (max-width: 520px) and (orientation: landscape) {

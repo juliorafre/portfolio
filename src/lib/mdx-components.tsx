@@ -25,6 +25,11 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 
+import {
+  ThermalBreakdown,
+  ThermalTiming,
+} from "@/modules/thermal-heatmap/tutorial";
+
 //type HeadingProps = ComponentPropsWithoutRef<'h1'>;
 //type ParagraphProps = ComponentPropsWithoutRef<'p'>;
 //type ListProps = ComponentPropsWithoutRef<'ul'>;
@@ -33,6 +38,8 @@ import {
 type BlockquoteProps = ComponentPropsWithoutRef<"blockquote">;
 
 const components = {
+  ThermalBreakdown,
+  ThermalTiming,
   ImageWrapper,
   CaseStudiesHeader,
   CarouselWoved,

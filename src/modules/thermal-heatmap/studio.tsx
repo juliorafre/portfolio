@@ -2,6 +2,7 @@
 
 import {
   ArrowLeft,
+  BookOpen,
   Pause,
   Play,
   RotateCcw,
@@ -55,6 +56,9 @@ export default function HeatmapStudio() {
             <ArrowLeft size={17} />
           </Link>
           <h1>Thermal Heatmap</h1>
+          <Link className={styles.tutorial} href="/blog/thermal-heatmap">
+            <BookOpen size={15} aria-hidden="true" /> Tutorial
+          </Link>
         </div>
         <div className={styles.artwork}>
           <div
