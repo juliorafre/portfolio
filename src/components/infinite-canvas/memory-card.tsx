@@ -52,25 +52,12 @@ const MemoryCard = ({
               <p className="sr-only">Close</p>
             </button>
 
-            <MotionImage
-              alt="Infinite canvas"
-              className="absolute bottom-0 left-0 z-50 mb-4 ml-4 block w-[min(25%,28dvh)] select-none object-contain drop-shadow-xl"
-              height={300}
-              layoutId={layoutId}
-              src={`/images/postcards/${selectedMemory.id}/${selectedMemory.id}.png`}
-              transition={{
-                type: "spring",
-                bounce: 0.2,
-              }}
-              width={300}
-            />
-
             <motion.div
               animate={{
                 transform: "rotateZ(3deg) rotateX(0deg) translateY(0%)",
                 scale: 1,
               }}
-              className="relative z-20 @container grid aspect-video w-[min(92%,132dvh,1100px)] grid-cols-2 grid-rows-1 overflow-hidden rounded-xs bg-white p-[min(1.6vw,2.2dvh,12px)] shadow-lg"
+              className="relative z-20 @container grid aspect-video w-[min(92%,132dvh,1100px)] grid-cols-2 grid-rows-1 rounded-xs bg-white p-[min(1.6vw,2.2dvh,12px)] shadow-lg"
               exit={{
                 transform: "rotateZ(0deg) rotateX(-50deg) translateY(200%)",
                 scale: 0.5,
@@ -89,6 +76,19 @@ const MemoryCard = ({
                 bounce: 0.2,
               }}
             >
+              <MotionImage
+                alt="Infinite canvas"
+                className="absolute bottom-0 left-0 z-50 block w-1/4 translate-y-[18%] pointer-events-none select-none object-contain drop-shadow-xl"
+                height={300}
+                layoutId={layoutId}
+                src={`/images/postcards/${selectedMemory.id}/${selectedMemory.id}.png`}
+                transition={{
+                  type: "spring",
+                  bounce: 0.2,
+                }}
+                width={300}
+              />
+
               {/* Background Noise Image */}
               <div className="-z-10 absolute inset-0">
                 <div
