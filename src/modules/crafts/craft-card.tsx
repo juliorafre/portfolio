@@ -53,7 +53,9 @@ const CraftCard = ({
         )}
       </div>
       <p className="mt-2.5 text-sm lg:absolute lg:bottom-4 lg:left-4 lg:mt-0 lg:flex lg:items-center lg:rounded-full lg:bg-white/95 lg:px-3 lg:py-1.5 lg:text-black lg:transition-opacity lg:motion-safe:duration-200 lg:pointer-fine:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100">
-        <span className="text-foreground lg:text-black">{title}</span>
+        <span className="text-foreground lg:font-medium lg:text-base lg:text-black">
+          {title}
+        </span>
         <span
           aria-hidden="true"
           className="mx-1.5 text-muted-foreground/50 lg:text-neutral-400"

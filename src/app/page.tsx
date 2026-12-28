@@ -101,7 +101,10 @@ type SectionProps = {
 
 const Section = ({ id, title, className, children }: SectionProps) => (
   <section aria-labelledby={id} className={className}>
-    <h2 className="mb-4 font-medium text-muted-foreground text-sm" id={id}>
+    <h2
+      className="mb-4 font-medium text-muted-foreground text-sm lg:text-foreground lg:text-[clamp(1.375rem,1.75vw,1.75rem)] lg:leading-tight lg:tracking-tight"
+      id={id}
+    >
       {title}
     </h2>
     {children}
@@ -189,79 +192,77 @@ export default async function Home() {
           </ul>
         </Section>
       </div>
-      <div className={styles.details}>
-        <div className={styles.spread}>
-          <div className="flex min-w-0 flex-col gap-14 lg:col-start-2 lg:row-start-1">
-            <Section
-              className="orchestration-element stagger-4"
-              id="journal-label"
-              title="Journal"
-            >
-              <ul>
-                {blogPosts.map(({ slug, title, publishedOn, socialImage }) => (
-                  <li key={slug}>
-                    <Link className={rowClassName} href={`/blog/${slug}`}>
-                      <span className="lg:flex lg:items-center lg:gap-4">
-                        {socialImage && (
-                          <Image
-                            alt=""
-                            className="hidden shrink-0 rounded-md lg:block"
-                            height={42}
-                            src={socialImage.src}
-                            width={80}
-                          />
-                        )}
-                        <span className="text-pretty">{title}</span>
-                      </span>
-                      <time
-                        className="shrink-0 text-muted-foreground text-sm tabular-nums"
-                        dateTime={publishedOn}
-                      >
-                        {formatMonthYear(publishedOn)}
-                      </time>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Section>
-            <Section
-              className="orchestration-element stagger-5"
-              id="experience-label"
-              title="Experience"
-            >
-              <ul>
-                {experiences.map(({ company, role, yearRange, link }) => {
-                  const content = (
-                    <>
-                      <span className="min-w-0">
-                        {company}
-                        <span className="ml-2 text-muted-foreground lg:ml-0 lg:block lg:text-base">
-                          {role}
-                        </span>
-                      </span>
-                      <span className="shrink-0 text-muted-foreground text-sm tabular-nums">
-                        {yearRange}
-                      </span>
-                    </>
-                  );
-
-                  return (
-                    <li key={company}>
-                      {link ? (
-                        <Link className={rowClassName} href={link}>
-                          {content}
-                        </Link>
-                      ) : (
-                        <div className={staticRowClassName}>{content}</div>
+      <div className={`${styles.spread} ${styles.details}`}>
+        <div className="flex min-w-0 flex-col gap-14 lg:col-start-2 lg:row-start-1">
+          <Section
+            className="orchestration-element stagger-4"
+            id="journal-label"
+            title="Journal"
+          >
+            <ul>
+              {blogPosts.map(({ slug, title, publishedOn, socialImage }) => (
+                <li key={slug}>
+                  <Link className={rowClassName} href={`/blog/${slug}`}>
+                    <span className="lg:flex lg:items-center lg:gap-4">
+                      {socialImage && (
+                        <Image
+                          alt=""
+                          className="hidden shrink-0 rounded-md lg:block"
+                          height={42}
+                          src={socialImage.src}
+                          width={80}
+                        />
                       )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </Section>
-          </div>
-          <HomeContact className={styles.sidebar} />
+                      <span className="text-pretty">{title}</span>
+                    </span>
+                    <time
+                      className="shrink-0 text-muted-foreground text-sm tabular-nums"
+                      dateTime={publishedOn}
+                    >
+                      {formatMonthYear(publishedOn)}
+                    </time>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Section>
+          <Section
+            className="orchestration-element stagger-5"
+            id="experience-label"
+            title="Experience"
+          >
+            <ul>
+              {experiences.map(({ company, role, yearRange, link }) => {
+                const content = (
+                  <>
+                    <span className="min-w-0">
+                      {company}
+                      <span className="ml-2 text-muted-foreground lg:ml-0 lg:block lg:text-base">
+                        {role}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-muted-foreground text-sm tabular-nums">
+                      {yearRange}
+                    </span>
+                  </>
+                );
+
+                return (
+                  <li key={company}>
+                    {link ? (
+                      <Link className={rowClassName} href={link}>
+                        {content}
+                      </Link>
+                    ) : (
+                      <div className={staticRowClassName}>{content}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </Section>
         </div>
+        <HomeContact className={styles.sidebar} />
       </div>
     </AnimationOrchestrator>
   );
