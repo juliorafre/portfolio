@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AnimationOrchestrator } from "@/components/animations/animation-orchestrator";
@@ -19,6 +20,7 @@ import { experiences } from "@/modules/about/data";
 import CraftCard from "@/modules/crafts/craft-card";
 import { craftComponents, projectsList } from "@/modules/crafts/data";
 import { getReadingBooks } from "./blog/actions";
+import styles from "./home.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -99,7 +101,10 @@ type SectionProps = {
 
 const Section = ({ id, title, className, children }: SectionProps) => (
   <section aria-labelledby={id} className={className}>
-    <h2 className="mb-4 font-medium text-muted-foreground text-sm" id={id}>
+    <h2
+      className="mb-4 font-medium text-muted-foreground text-sm lg:text-foreground"
+      id={id}
+    >
       {title}
     </h2>
     {children}
@@ -115,7 +120,7 @@ export default async function Home() {
 
   return (
     <AnimationOrchestrator
-      className="main-container flex flex-col gap-14 pt-10 pb-0"
+      className={`main-container flex flex-col gap-14 pt-10 pb-0 ${styles.home}`}
       sessionKey="homePageAnimation"
     >
       <script
@@ -123,122 +128,142 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
         type="application/ld+json"
       />
-      <div className="flex flex-col gap-6">
-        <Hero className="orchestration-element stagger-0" />
+      <div className={styles.spread}>
+        <div className={`flex flex-col gap-6 ${styles.sidebar}`}>
+          <Hero className="orchestration-element stagger-0" />
 
-        <div className="orchestration-element stagger-1 flex flex-wrap items-center gap-3 max-sm:gap-x-2.5">
-          <EmailPill email={AUTHOR.email} />
-          {Object.entries(SOCIAL_PROFILES).map(([name, href]) => (
-            <RRSSLink href={href} key={name}>
-              {name}
-            </RRSSLink>
-          ))}
+          <div className="orchestration-element stagger-1 flex flex-wrap items-center gap-3 max-sm:gap-x-2.5">
+            <EmailPill email={AUTHOR.email} />
+            {Object.entries(SOCIAL_PROFILES).map(([name, href]) => (
+              <RRSSLink href={href} key={name}>
+                {name}
+              </RRSSLink>
+            ))}
+          </div>
+
+          {bookReading && (
+            <p className="orchestration-element stagger-2 text-base text-muted-foreground lg:text-[clamp(0.8125rem,1.02vw,1rem)] lg:leading-relaxed">
+              Listening to{" "}
+              <CustomLink href="https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1769051199">
+                The Pragmatic Engineer
+              </CustomLink>{" "}
+              by{" "}
+              <span className="text-black dark:text-muted-foreground">
+                Gergely Orosz
+              </span>
+              <br /> Reading{" "}
+              <CustomLink href={bookReading.url}>
+                {bookReading.title}
+              </CustomLink>{" "}
+              by{" "}
+              <span className="text-black dark:text-muted-foreground">
+                {bookReading.author}
+              </span>
+            </p>
+          )}
         </div>
 
-        {bookReading && (
-          <p className="orchestration-element stagger-2 text-base text-muted-foreground">
-            Listening to{" "}
-            <CustomLink href="https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1769051199">
-              The Pragmatic Engineer
-            </CustomLink>{" "}
-            by{" "}
-            <span className="text-black dark:text-muted-foreground">
-              Gergely Orosz
-            </span>
-            <br /> Reading{" "}
-            <CustomLink href={bookReading.url}>{bookReading.title}</CustomLink>{" "}
-            by{" "}
-            <span className="text-black dark:text-muted-foreground">
-              {bookReading.author}
-            </span>
-          </p>
-        )}
-      </div>
-
-      <Section
-        className="orchestration-element stagger-3"
-        id="crafts-label"
-        title="Crafts"
-      >
-        <ul className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-2">
-          {projectsList.map((project) => (
-            <li
-              className={project.featured ? "md:col-span-2" : undefined}
-              key={project.title}
-            >
-              <CraftCard {...project} />
-            </li>
-          ))}
-        </ul>
-        <ul className="mt-8">
-          {craftComponents.map((component) => (
-            <li key={component.href}>
-              <Link className={rowClassName} href={component.href}>
-                <span>{component.text}</span>
-                <span className="shrink-0 text-muted-foreground text-sm">
-                  {component.tags.join(", ")}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section
-        className="orchestration-element stagger-4"
-        id="journal-label"
-        title="Journal"
-      >
-        <ul>
-          {blogPosts.map(({ slug, title, publishedOn }) => (
-            <li key={slug}>
-              <Link className={rowClassName} href={`/blog/${slug}`}>
-                <span className="text-pretty">{title}</span>
-                <time
-                  className="shrink-0 text-muted-foreground text-sm tabular-nums"
-                  dateTime={publishedOn}
-                >
-                  {formatMonthYear(publishedOn)}
-                </time>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <Section
-        className="orchestration-element stagger-5"
-        id="experience-label"
-        title="Experience"
-      >
-        <ul>
-          {experiences.map(({ company, role, yearRange, link }) => {
-            const content = (
-              <>
-                <span className="min-w-0">
-                  {company}
-                  <span className="ml-2 text-muted-foreground">{role}</span>
-                </span>
-                <span className="shrink-0 text-muted-foreground text-sm tabular-nums">
-                  {yearRange}
-                </span>
-              </>
-            );
-
-            return (
-              <li key={company}>
-                {link ? (
-                  <Link className={rowClassName} href={link}>
-                    {content}
-                  </Link>
-                ) : (
-                  <div className={staticRowClassName}>{content}</div>
-                )}
+        <Section
+          className="orchestration-element stagger-3 lg:[&>h2]:sr-only"
+          id="crafts-label"
+          title="Crafts"
+        >
+          <ul className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-2 lg:gap-6">
+            {projectsList.map((project) => (
+              <li
+                className={project.featured ? "md:col-span-2" : undefined}
+                key={project.title}
+              >
+                <CraftCard {...project} />
               </li>
-            );
-          })}
-        </ul>
-      </Section>
-      <HomeContact />
+            ))}
+          </ul>
+          <ul className="mt-8 lg:divide-y lg:divide-border lg:text-lg">
+            {craftComponents.map((component) => (
+              <li key={component.href}>
+                <Link className={rowClassName} href={component.href}>
+                  <span>{component.text}</span>
+                  <span className="shrink-0 text-muted-foreground text-sm">
+                    {component.tags.join(", ")}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </div>
+      <div className={`${styles.spread} ${styles.details}`}>
+        <div className="flex min-w-0 flex-col gap-14 lg:col-start-2 lg:row-start-1">
+          <Section
+            className="orchestration-element stagger-4"
+            id="journal-label"
+            title="Journal"
+          >
+            <ul>
+              {blogPosts.map(({ slug, title, publishedOn, socialImage }) => (
+                <li key={slug}>
+                  <Link className={rowClassName} href={`/blog/${slug}`}>
+                    <span className="lg:flex lg:items-center lg:gap-4">
+                      {socialImage && (
+                        <Image
+                          alt=""
+                          className="hidden shrink-0 rounded-md lg:block"
+                          height={42}
+                          src={socialImage.src}
+                          width={80}
+                        />
+                      )}
+                      <span className="text-pretty">{title}</span>
+                    </span>
+                    <time
+                      className="shrink-0 text-muted-foreground text-sm tabular-nums"
+                      dateTime={publishedOn}
+                    >
+                      {formatMonthYear(publishedOn)}
+                    </time>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Section>
+          <Section
+            className="orchestration-element stagger-5"
+            id="experience-label"
+            title="Experience"
+          >
+            <ul>
+              {experiences.map(({ company, role, yearRange, link }) => {
+                const content = (
+                  <>
+                    <span className="min-w-0">
+                      {company}
+                      <span className="ml-2 text-muted-foreground lg:ml-0 lg:block lg:text-base">
+                        {role}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-muted-foreground text-sm tabular-nums">
+                      {yearRange}
+                    </span>
+                  </>
+                );
+
+                return (
+                  <li key={company}>
+                    {link ? (
+                      <Link className={rowClassName} href={link}>
+                        {content}
+                      </Link>
+                    ) : (
+                      <div className={staticRowClassName}>{content}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </Section>
+        </div>
+        <HomeContact className={styles.sidebar} />
+      </div>
     </AnimationOrchestrator>
   );
 }

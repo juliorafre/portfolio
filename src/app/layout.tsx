@@ -12,7 +12,7 @@ import {
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import Script from "next/script";
-import Footer from "@/components/footer";
+import SiteFooter from "@/components/footer";
 // import LenisInit from '@/components/lenis-init';
 import Header from "@/components/header";
 import { AUTHOR, SITE_URL } from "@/lib/seo";
@@ -159,7 +159,7 @@ export default function RootLayout({
         <main className="relative row-start-2 min-h-dvh min-w-0 md:min-h-max">
           {children}
         </main>
-        <Footer />
+        <SiteFooter />
         {process.env.NODE_ENV === "production" && (
           <Script
             data-cf-beacon='{"token": "a01a229b64994eb891953c8b0dda26fd"}'

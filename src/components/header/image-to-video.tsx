@@ -4,8 +4,8 @@ import Image from "next/image";
 
 const ImageToVideo = () => {
   return (
-    <div className="relative group inline-block size-[1.5em] overflow-visible translate-y-[5px]">
-      <div className="absolute inset-0 size-[1.5em] rounded-full bg-white overflow-hidden ">
+    <span className="relative group inline-block size-[1.5em] overflow-visible translate-y-[5px]">
+      <span className="absolute inset-0 size-[1.5em] rounded-full bg-white overflow-hidden ">
         <Image
           alt="portrait"
           className="object-cover rounded-full size-full"
@@ -13,8 +13,8 @@ const ImageToVideo = () => {
           src="/images/home/me-ditter.png"
           width={150}
         />
-      </div>
-    </div>
+      </span>
+    </span>
   );
 };
 

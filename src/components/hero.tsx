@@ -1,39 +1,31 @@
 import { cn } from "@/lib";
 import ImageToVideo from "./header/image-to-video";
 
-const Hero = ({
-  className,
-  style,
-}: {
+interface HeroProps {
   className?: string;
   style?: React.CSSProperties;
-}) => {
-  return (
-    <div
-      className={cn(" flex w-full flex-col items-start", className)}
-      style={style}
-    >
-      <div className="flex items-baseline gap-x-2">
-        <h1 className="inline-block align-top font-medium text-lg text-primary leading-tight">
-          Hi! I&apos;m <ImageToVideo /> Julio Ramirez, Software Engineer focused
-          on Frontend Web, <br /> based in Santiago, Chile
-        </h1>
-      </div>
-      {/*<h2 className="block mt-1 font-medium text-lg text-muted-foreground leading-tight">
-        Software Engineer focused on Frontend Web, based in Santiago, Chile
-      </h2>*/}
-      <p className="mt-2 text-base text-muted-foreground">
-        {/* I craft impactful, user-centric products, focusing on seamless interactions and interface
-          design. Passionate about collaboration, I thrive in multidisciplinary teams, always
-          learning and innovating. Specializing in React, TypeScript, and modern web architectures,
-          I build high-performance, scalable applications with real-time data and interactive UIs.
-          Currently exploring motion design, GSAP, and Motion (prev framer-motion) to push digital experiences further. */}
-        Passionate about crafting performant, interactive experiences, blending
-        design precision, scalable architecture, and dynamic motion into
-        seamless digital products.
-      </p>
-    </div>
-  );
-};
+}
+
+const Hero = ({ className, style }: HeroProps) => (
+  <div className={cn("flex w-full flex-col lg:grow", className)} style={style}>
+    <h1 className="font-medium text-lg text-primary leading-tight lg:flex lg:grow lg:flex-col lg:justify-between lg:gap-10 lg:font-normal lg:text-[clamp(1.4rem,2vw,2.1rem)] lg:tracking-tight">
+      <span>
+        Hi! I&apos;m <ImageToVideo /> Julio Ramirez
+        <span className="lg:hidden">,</span>
+      </span>{" "}
+      <span className="lg:text-pretty">
+        Software Engineer focused on Frontend Web, <br className="lg:hidden" />
+        based in Santiago, Chile
+      </span>
+    </h1>
+    <p className="mt-2 text-base text-muted-foreground lg:mt-6 lg:text-pretty lg:text-[clamp(1.25rem,1.75vw,1.875rem)] lg:leading-[1.3] lg:tracking-tight">
+      Passionate about crafting performant,{" "}
+      <span className="lg:text-foreground">interactive experiences</span>,
+      blending design precision, scalable architecture, and{" "}
+      <span className="lg:text-foreground">dynamic motion</span> into seamless
+      digital products.
+    </p>
+  </div>
+);
 
 export default Hero;
