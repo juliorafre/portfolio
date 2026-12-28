@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { AnimationOrchestrator } from "@/components/animations/animation-orchestrator";
 import CustomLink from "@/components/custom-link";
 import Hero from "@/components/hero";
 import HomeContact from "@/components/home-contact";
+import { HomeSounds } from "@/components/home-sounds";
 import { EmailPill, RRSSLink } from "@/components/rrss-link";
 import { getBlogPostList } from "@/lib/file-helper";
 import {
@@ -119,9 +119,8 @@ export default async function Home() {
   const bookReading = listOfBooks[0];
 
   return (
-    <AnimationOrchestrator
+    <HomeSounds
       className={`main-container flex flex-col gap-14 pt-10 pb-0 ${styles.home}`}
-      sessionKey="homePageAnimation"
     >
       <script
         // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD structured data, not user input
@@ -264,6 +263,6 @@ export default async function Home() {
         </div>
         <HomeContact className={styles.sidebar} />
       </div>
-    </AnimationOrchestrator>
+    </HomeSounds>
   );
 }
