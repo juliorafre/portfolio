@@ -7,15 +7,16 @@ import {
   useReducedMotion,
   useScroll,
 } from "motion/react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "lenis/dist/lenis.css";
-import Spacer from "@/modules/share/spacer";
+import { useCraftValue } from "@/modules/crafts/studio-value";
 
 const text = `We don't do bosses or bureaucracy. Yeah, we've read Laloux and dig the whole teal organization thing, but we're not here to preach about it - we just know that treating people like actual
 humans who can manage their own work gets better results than playing corporate politics. Everyone here has the freedom to speak their mind, and bring their whole self to work (crazy ideas and
 weird jokes included). We evolve as we go because that's what smart teams do.`;
 
 const TextGradientOnScrollWithMotion = () => {
+  const opacity = useCraftValue("/text-gradient-on-scroll");
   const containerRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<LenisRef>(null);
@@ -34,16 +35,15 @@ const TextGradientOnScrollWithMotion = () => {
   // Memoize the words array to prevent unnecessary re-splitting
   const words = useMemo(() => text.split(" "), []);
 
-  // Optimize RAF with useCallback to prevent recreation on each render
-  const updateScroll = useCallback((time: number) => {
-    lenisRef.current?.lenis?.raf(time);
-    requestAnimationFrame(updateScroll);
-  }, []);
-
   useEffect(() => {
-    const rafId = requestAnimationFrame(updateScroll);
-    return () => cancelAnimationFrame(rafId);
-  }, [updateScroll]);
+    let frame: number;
+    function update(time: number) {
+      lenisRef.current?.lenis?.raf(time);
+      frame = requestAnimationFrame(update);
+    }
+    frame = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   // Use a single event handler for all words
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
@@ -76,10 +76,10 @@ const TextGradientOnScrollWithMotion = () => {
 
       return (
         <motion.span
-          animate={{ opacity: isVisible ? 1 : 0.33 }}
+          animate={{ opacity: isVisible ? 1 : opacity }}
           className="leading-snug"
           data-trigger={triggerPoint}
-          initial={{ opacity: prefersReducedMotion ? 1 : 0.33 }}
+          initial={{ opacity: prefersReducedMotion ? 1 : opacity }}
           key={`${word}_${
             // biome-ignore lint/suspicious/noArrayIndexKey: TODO resolve key
             index
@@ -97,34 +97,38 @@ const TextGradientOnScrollWithMotion = () => {
         </motion.span>
       );
     });
-  }, [words, visibleIndices, prefersReducedMotion]);
+  }, [words, visibleIndices, prefersReducedMotion, opacity]);
 
   return (
     <ReactLenis options={{ autoRaf: false }} ref={lenisRef} root>
       <div className="bg-white">
-        <Spacer
-          title="Darkrrom-Engineering"
-          url="https://darkroom.engineering/about"
-          vHSize={35}
-        />
+        <div className="grid h-[28vh] place-items-center text-sm">
+          Scroll to reveal
+        </div>
         <div
           className="grid grid-cols-12 bg-black py-[20vh]"
           ref={containerRef}
         >
-          <div className="col-start-2 -col-end-1 md:col-start-4" ref={bodyRef}>
-            <h2 className="w-[30vw] text-balance font-extrabold font-sans text-[#E30614] text-[32px] md:w-[22vw] md:text-6xl">
+          <div
+            className="col-start-2 -col-end-1 md:col-start-3 pr-6"
+            ref={bodyRef}
+          >
+            <h2 className="w-[30vw] text-balance font-extrabold font-sans text-[#E30614] text-[32px] md:w-[22vw] md:text-5xl">
               OUR PHILOSOPHY
             </h2>
-            <p className="w-[85vw] font-[Helvetica] font-black text-[#b4b4b4] text-[16px] uppercase leading-snug transition-opacity md:w-[72vw] md:text-4xl">
+            <p className="w-full font-[Helvetica] font-black text-[#b4b4b4] text-[16px] uppercase leading-snug transition-opacity max-w-full md:text-3xl">
               {textSplitted}
             </p>
           </div>
         </div>
-        <Spacer
-          title="Darkrrom-Engineering"
-          url="https://darkroom.engineering/about"
-          vHSize={70}
-        />
+        <div className="grid h-[70vh] place-items-center">
+          <a
+            className="underline underline-offset-4"
+            href="https://darkroom.engineering/about"
+          >
+            Inspiration · Darkroom Engineering
+          </a>
+        </div>
       </div>
     </ReactLenis>
   );

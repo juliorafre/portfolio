@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { isCraft } from "@/modules/crafts/studio-settings";
 import { DesktopHeader } from "./desktop-header";
 import { MobileHeader } from "./mobile-header";
 
@@ -10,7 +11,7 @@ const ROUTES_WITHOUT_HEADER = new Set(["/", "/thermal-heatmap"]);
 const Header = () => {
   const pathname = usePathname();
 
-  if (ROUTES_WITHOUT_HEADER.has(pathname)) {
+  if (ROUTES_WITHOUT_HEADER.has(pathname) || isCraft(pathname)) {
     return null;
   }
 

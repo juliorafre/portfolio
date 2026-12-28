@@ -1,0 +1,138 @@
+body:has(.workspace) {
+  padding: 0;
+  overflow-x: hidden;
+  background: white;
+}
+
+.workspace {
+  --side: 0px;
+  --edge: 24px;
+  --sheet: 0px;
+  color: #171719;
+  background: white;
+  min-height: 100dvh;
+  padding-right: var(--side);
+  --available: calc(100dvh - var(--sheet) - 2 * var(--edge) - 120px);
+}
+
+.workspace:not([data-open="false"]) {
+  --side: 376px;
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+  padding-block: calc(var(--edge) + 60px);
+}
+
+.workspace .title,
+.workspace .tools,
+.workspace .panel {
+  position: fixed;
+  z-index: 40;
+}
+
+.workspace .title {
+  top: var(--edge);
+  left: var(--edge);
+  margin: 0;
+  max-width: calc(100% - 2 * var(--edge));
+  padding-right: 18px;
+}
+
+.workspace .title h1 {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+
+.workspace .tools {
+  left: calc((100% - var(--side)) / 2);
+  transform: translateX(-50%);
+  bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + var(--sheet));
+}
+
+.workspace .panel {
+  top: 50%;
+  transform: translateY(-50%);
+  right: var(--edge);
+  width: calc(var(--side) - var(--edge));
+  margin: 0;
+  border-radius: 22px;
+  height: auto;
+  max-height: calc(100dvh - 2 * var(--edge));
+}
+
+.controls {
+  padding-block: 16px;
+  flex: 1 1 auto;
+}
+
+.controls h3 {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.controls h3:not(:first-child) {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 18px;
+}
+
+.controls p {
+  line-height: 1.6;
+}
+
+.controls ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.controls li {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--surface);
+}
+
+.controls p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1023px), (max-height: 560px) {
+  .workspace {
+    --edge: 12px;
+  }
+  .workspace[data-open="auto"] {
+    --side: 0px;
+  }
+  .workspace[data-open="auto"] .panel {
+    display: none;
+  }
+  .workspace[data-open="true"] {
+    --side: 0px;
+    --sheet: min(39dvh, 296px);
+  }
+  .workspace .panel {
+    inset: auto 0 0;
+    width: 100%;
+    transform: none;
+    height: var(--sheet);
+    border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .workspace[data-scroll="false"] .stage {
+    min-height: calc(100dvh - var(--sheet));
+  }
+  .workspace {
+    padding-bottom: var(--sheet);
+  }
+}

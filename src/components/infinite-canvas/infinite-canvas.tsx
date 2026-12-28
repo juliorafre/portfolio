@@ -6,6 +6,7 @@ import CustomEase from "gsap/CustomEase";
 import { Observer } from "gsap/Observer";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useState } from "react";
+import { useCraftValueRef } from "@/modules/crafts/studio-value";
 import InfiniteVeil from "./infinite-veil";
 import MemoryCard from "./memory-card";
 import MemoryGrid from "./memory-grid";
@@ -18,6 +19,7 @@ interface MemoryCardProps {
 }
 
 const InfiniteCanvas = () => {
+  const speed = useCraftValueRef("/infinite-canvas");
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedMemory, setSelectedMemory] = useState<MemoryCardProps | null>(
     null,
@@ -41,6 +43,7 @@ const InfiniteCanvas = () => {
       const images = document.querySelectorAll(".image-wrapper");
 
       let ObserverInstance = null;
+      let resize: ResizeObserver | undefined;
 
       if (container && wrapper && images) {
         gsap.fromTo(
@@ -82,24 +85,27 @@ const InfiniteCanvas = () => {
         });
 
         // X axis
-        const halfX = container.clientWidth / 2; // Half of the container width
-        const wrapX = gsap.utils.wrap(-halfX, 0); // Wrap the container width
+        let halfX = container.clientWidth / 2;
+        let halfY = container.clientHeight / 2;
+        resize = new ResizeObserver(() => {
+          halfX = container.clientWidth / 2;
+          halfY = container.clientHeight / 2;
+        });
+        resize.observe(container);
         const xTo = gsap.quickTo(container, "x", {
           duration: 2, // Will change over 1.5s
           ease: "power4", // Non-linear
           modifiers: {
-            x: gsap.utils.unitize(wrapX),
+            x: gsap.utils.unitize((x: number) => gsap.utils.wrap(-halfX, 0, x)),
           },
         });
 
         // Y axis
-        const halfY = container.clientHeight / 2;
-        const wrapY = gsap.utils.wrap(-halfY, 0);
         const yTo = gsap.quickTo(container, "y", {
           duration: 2, // Will change over 1.5s
           ease: "power4", // Non-linear
           modifiers: {
-            y: gsap.utils.unitize(wrapY),
+            y: gsap.utils.unitize((y: number) => gsap.utils.wrap(-halfY, 0, y)),
           },
         });
 
@@ -142,21 +148,23 @@ const InfiniteCanvas = () => {
           type: "wheel,touch,pointer", // Handles wheel, touch, and drag
           dragMinimum: 5,
           onChangeX: (self) => {
-            if (self.event.type === "wheel") incrX -= self.deltaX;
-            else incrX += self.deltaX * 2;
+            if (self.event.type === "wheel")
+              incrX -= (self.deltaX * speed.current) / 2;
+            else incrX += self.deltaX * speed.current;
 
             xTo(incrX); // smoothly animate to the new x position
           },
           onChangeY: (self) => {
             if (self.event.type === "wheel")
-              incrY -= self.deltaY; // Update incrY based on the vertical movement
-            else incrY += self.deltaY * 2;
+              incrY -= (self.deltaY * speed.current) / 2; // Update incrY based on the vertical movement
+            else incrY += self.deltaY * speed.current;
 
             yTo(incrY); // Smoothly animate to the new y position
           },
         });
       }
       return () => {
+        resize?.disconnect();
         if (ObserverInstance) {
           ObserverInstance.kill();
         }

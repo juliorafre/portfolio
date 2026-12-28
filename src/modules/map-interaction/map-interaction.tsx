@@ -4,12 +4,13 @@ import { MapIcon, XIcon } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import dynamic from "next/dynamic";
 import { useState } from "react";
+import { useCraftValue } from "@/modules/crafts/studio-value";
 import "mapbox-gl/dist/mapbox-gl.css";
 
 const Mapbox = dynamic(() => import("./mapbox"), {
   ssr: false,
   loading: () => (
-    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#f0eeee] dark:bg-neutral-800">
+    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#f0eeee]">
       <div className="h-8 w-8 animate-spin rounded-full border-4 border-neutral-300 border-t-neutral-800" />
       <p className="mt-3 text-xs font-semibold text-neutral-500 font-display">
         Loading Map...
@@ -19,6 +20,7 @@ const Mapbox = dynamic(() => import("./mapbox"), {
 });
 
 const MapInteraction = () => {
+  const duration = useCraftValue("/map-interaction");
   const [isOpen, setIsOpen] = useState(false);
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
   const [isMapLoaded, setIsMapLoaded] = useState(false);
@@ -85,7 +87,7 @@ const MapInteraction = () => {
               layout
               layoutId="map-interaction"
               transition={{
-                duration: 0.45,
+                duration,
                 type: "spring",
                 bounce: 0.3,
                 ease: "easeInOut",
@@ -122,7 +124,7 @@ const MapInteraction = () => {
                 {!isMapLoaded && (
                   <motion.div
                     key="loader"
-                    className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#f0eeee] dark:bg-neutral-800"
+                    className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#f0eeee]"
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}

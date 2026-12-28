@@ -6,27 +6,8 @@ import robotPainImg from "../../../../public/images/components/image-preview/rob
 
 const ImagePreview = () => {
   return (
-    <div className="main-container space-y-8">
-      <div className="space-y-2">
-        <h1 className="font-semibold text-lg">Image Preview</h1>
-        <p className="text-muted-foreground">
-          Interaction built using shared layout from motion and Radix dialog
-          primitive. Inspired in the component of{" "}
-          <a
-            href="https://x.com/jakubkrehel"
-            className="text-foreground underline"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            @jakubkrehel
-          </a>
-        </p>
-        <p className="text-muted-foreground text-xs">
-          For some reason the shared layout doesn&apos;t work well on mobile
-          devices. Fixing it is on my to-do list.
-        </p>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 place-items-center md:gap-8 rounded-lg border bg-white dark:bg-neutral-800 p-4 md:p-10">
+    <div className="mx-auto w-full max-w-[clamp(240px,calc(var(--available)-2px),450px)] px-6 md:max-w-4xl">
+      <div className="grid grid-cols-1 place-items-center gap-8 md:grid-cols-2">
         <div className="bg-[#F5F0E4] rounded-lg shadow overflow-hidden md:block hidden">
           <ImageWrapper
             key="robot"

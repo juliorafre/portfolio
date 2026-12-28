@@ -4,9 +4,8 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Draggable from "gsap/Draggable";
 import InertiaPlugin from "gsap/InertiaPlugin";
-import Link from "next/link";
 import { useRef } from "react";
-import { Button } from "../ui/button";
+import { useCraftValueRef } from "@/modules/crafts/studio-value";
 import Product from "./product";
 
 gsap.registerPlugin(Draggable, InertiaPlugin);
@@ -45,12 +44,14 @@ const images = [
 ];
 
 const FiniteCanvas = () => {
+  const speed = useCraftValueRef("/finite-canvas");
   const containerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      if (!gridRef.current) return;
+      if (!gridRef.current || !containerRef.current) return;
+      const viewport = containerRef.current;
 
       const grid = gridRef.current;
       const products = grid.querySelectorAll(".product");
@@ -60,8 +61,8 @@ const FiniteCanvas = () => {
       const centerGrid = () => {
         const gridWidth = grid.offsetWidth;
         const gridHeight = grid.offsetHeight;
-        const windowWidth = window.innerWidth;
-        const windowHeight = window.innerHeight;
+        const windowWidth = viewport.clientWidth;
+        const windowHeight = viewport.clientHeight;
 
         const centerX = (windowWidth - gridWidth) / 2;
         const centerY = (windowHeight - gridHeight) / 2;
@@ -69,15 +70,22 @@ const FiniteCanvas = () => {
         gsap.set(grid, { x: centerX, y: centerY });
       };
 
+      const getBounds = () => ({
+        minX: viewport.clientWidth - grid.offsetWidth - 200,
+        maxX: 200,
+        minY: viewport.clientHeight - grid.offsetHeight - 100,
+        maxY: 100,
+      });
+      const resize = new ResizeObserver(() => {
+        if (draggableInstance) draggableInstance.applyBounds(getBounds());
+        else centerGrid();
+      });
+      resize.observe(viewport);
+
       const setDraggable = () => {
         return Draggable.create(grid, {
           type: "x,y",
-          bounds: {
-            minX: -(grid.offsetWidth - window.innerWidth) - 200,
-            maxX: 200,
-            minY: -(grid.offsetHeight - window.innerHeight) - 100,
-            maxY: 100,
-          },
+          bounds: getBounds(),
           inertia: true,
           allowEventDefault: false,
           edgeResistance: 0.9,
@@ -87,8 +95,8 @@ const FiniteCanvas = () => {
       const eventWheel = (e: WheelEvent) => {
         e.preventDefault();
 
-        const deltaX = -e.deltaX * 7;
-        const deltaY = -e.deltaY * 7;
+        const deltaX = -e.deltaX * speed.current;
+        const deltaY = -e.deltaY * speed.current;
 
         const currentX = gsap.getProperty(grid, "x") as number;
         const currentY = gsap.getProperty(grid, "y") as number;
@@ -96,14 +104,7 @@ const FiniteCanvas = () => {
         const newX = (currentX + deltaX) as number;
         const newY = (currentY + deltaY) as number;
 
-        type Bounds = {
-          minX: number;
-          maxX: number;
-          minY: number;
-          maxY: number;
-        };
-        const bounds = draggableInstance?.vars.bounds as Bounds | undefined;
-        if (!bounds) return;
+        const bounds = getBounds();
         const clampedX = Math.max(bounds.minX, Math.min(bounds.maxX, newX));
         const clampedY = Math.max(bounds.minY, Math.min(bounds.maxY, newY));
 
@@ -164,7 +165,7 @@ const FiniteCanvas = () => {
           ease: "power3.inOut",
           onComplete: () => {
             draggableInstance = setDraggable();
-            window.addEventListener("wheel", eventWheel, {
+            viewport.addEventListener("wheel", eventWheel, {
               passive: false,
             });
             observerGridInstance = observerGrid();
@@ -178,7 +179,9 @@ const FiniteCanvas = () => {
       intro();
 
       return () => {
-        window.removeEventListener("wheel", eventWheel);
+        resize.disconnect();
+        draggableInstance?.kill();
+        viewport.removeEventListener("wheel", eventWheel);
         if (observerGridInstance) {
           observerGridInstance.disconnect();
         }
@@ -194,18 +197,8 @@ const FiniteCanvas = () => {
     <div
       ref={containerRef}
       id="container"
-      className="fixed h-full w-full top-0 left-0 bg-white z-90"
+      className="absolute inset-0 overflow-hidden bg-white"
     >
-      <div className="absolute z-20 bottom-0 left-0 w-full h-[100px] md:block hidden">
-        <div className="container mx-auto size-full flex justify-center items-center px-4 md:px-0">
-          <Link href="/" className="text-black">
-            <Button variant="outline" className="cursor-pointer">
-              Back home
-            </Button>
-          </Link>
-        </div>
-      </div>
-
       <div
         ref={gridRef}
         id="grid"

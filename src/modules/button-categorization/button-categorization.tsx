@@ -3,6 +3,7 @@ import { InfoIcon, LaptopIcon, SparklesIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useCraftValue } from "@/modules/crafts/studio-value";
 
 // https://codesandbox.io/p/sandbox/framer-motion-familys-fluid-button-f68w5h
 
@@ -14,6 +15,7 @@ const badgeStylesVariants = {
 };
 
 const BadgeCategorization = () => {
+  const seconds = useCraftValue("/button-categorization");
   const [state, setState] = useState<"idle" | "analyzing" | "success">("idle");
 
   useEffect(() => {
@@ -25,9 +27,9 @@ const BadgeCategorization = () => {
             ? "success"
             : "idle",
       );
-    }, 3000);
+    }, seconds * 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [seconds]);
 
   return (
     <div className="relative space-y-4">

@@ -8,6 +8,7 @@ import {
   useTransform,
 } from "motion/react";
 import { useRef, useState } from "react";
+import { useCraftValue } from "@/modules/crafts/studio-value";
 
 const menuItems = [
   "Eero Aarnio Ball Chair",
@@ -43,9 +44,9 @@ const menuItems = [
 ];
 
 const angleIncrement = 360 / menuItems.length;
-const dragFactor = 0.01;
 
 export default function DraggableCurvedMenu() {
+  const dragFactor = useCraftValue("/draggable-curved") * 0.01;
   const controls = useAnimation();
   const rotation = useMotionValue(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -82,13 +83,13 @@ export default function DraggableCurvedMenu() {
 
   return (
     <div
-      className="relative flex h-[500px] w-full items-center justify-center overflow-hidden"
+      className="relative flex h-[clamp(200px,var(--available),500px)] w-full items-center justify-center overflow-hidden"
       ref={containerRef}
     >
-      <div className="pointer-events-none absolute top-0 left-0 z-50 h-32 w-full bg-neutral-100 to-transparent backdrop-blur-xl [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)] dark:bg-neutral-900" />
+      <div className="pointer-events-none absolute top-0 left-0 z-50 h-32 w-full bg-white to-transparent backdrop-blur-xl [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <motion.div
         animate={controls}
-        className="-ml-[800px] relative flex h-[1000px] w-[1000px] cursor-grab items-center justify-center active:cursor-grabbing"
+        className="-ml-[800px] relative flex h-[1000px] w-[1000px] shrink-0 cursor-grab items-center justify-center active:cursor-grabbing"
         drag="y"
         onDrag={onDrag}
         onDragEnd={onDragEnd}
@@ -103,7 +104,7 @@ export default function DraggableCurvedMenu() {
 
           return (
             <motion.div
-              className={`absolute ${item === middleItem ? "text-primary-light-12 dark:text-primary-dark-12" : "text-primary-light-12/30 dark:text-primary-dark-12/30"} transition-colors duration-150`}
+              className={`absolute ${item === middleItem ? "text-neutral-900" : "text-neutral-500"} transition-colors duration-150`}
               key={`${item}-${
                 // biome-ignore lint/suspicious/noArrayIndexKey: i need those
                 index
@@ -119,7 +120,7 @@ export default function DraggableCurvedMenu() {
           );
         })}
       </motion.div>
-      <div className="pointer-events-none absolute bottom-0 left-0 z-50 h-32 w-full bg-neutral-100 to-transparent backdrop-blur-xl [-webkit-mask-image:linear-gradient(to_top,black,transparent)] dark:bg-neutral-900" />
+      <div className="pointer-events-none absolute bottom-0 left-0 z-50 h-32 w-full bg-white to-transparent backdrop-blur-xl [-webkit-mask-image:linear-gradient(to_top,black,transparent)]" />
     </div>
   );
 }
