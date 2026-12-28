@@ -23,7 +23,7 @@ const MemoryGrid = ({
   return (
     <div
       aria-hidden={isAriaHidden}
-      className="grid grid-cols-5 gap-[5cqw] p-[5cqw] will-change-transform"
+      className="grid grid-cols-5 gap-[calc(var(--cell)/4)] p-[calc(var(--cell)/8)] will-change-transform"
       style={{
         width: "max-content",
       }}
