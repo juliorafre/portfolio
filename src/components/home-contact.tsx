@@ -4,14 +4,18 @@ import { RRSSLink } from "./rrss-link";
 
 const profiles = ["GitHub", "LinkedIn", "X"] as const;
 
-export default function HomeContact() {
+interface HomeContactProps {
+  className?: string;
+}
+
+export default function HomeContact({ className }: HomeContactProps) {
   return (
     <section
       aria-labelledby="contact-label"
-      className="orchestration-element stagger-6 flex flex-col items-start gap-7 border-border border-t pt-12 text-neutral-600 dark:text-muted-foreground"
+      className={`orchestration-element stagger-6 flex flex-col items-start gap-7 border-border border-t pt-12 text-neutral-600 dark:text-muted-foreground lg:col-start-1 lg:row-start-1 lg:border-t-0 lg:pt-0 lg:text-muted-foreground ${className ?? ""}`}
       id="contact"
     >
-      <div>
+      <div className="lg:grow">
         <h2
           className="font-bold text-4xl text-foreground tracking-tight sm:text-5xl"
           id="contact-label"

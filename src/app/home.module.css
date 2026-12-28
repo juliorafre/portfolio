@@ -1,0 +1,97 @@
+.spread,
+.details {
+  display: contents;
+}
+
+@media (min-width: 64rem) {
+  .home,
+  body:has(.home) > footer {
+    --page-width: 108rem;
+    --page-inset: clamp(2rem, 3.125vw, 4rem);
+  }
+
+  .home {
+    --block-padding: clamp(2rem, 7svh, 5rem);
+    --dots: color-mix(in srgb, var(--foreground) 11%, transparent);
+    max-width: none;
+    gap: 0;
+    padding: 0;
+    background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .spread {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(3rem, 5vw, 7rem);
+    max-width: var(--page-width);
+    padding: var(--block-padding) var(--page-inset);
+    margin-inline: auto;
+  }
+
+  .sidebar {
+    align-self: start;
+    min-width: 0;
+    min-height: calc(100svh - 2 * var(--block-padding));
+  }
+
+  @media (min-height: 39rem) {
+    .sidebar {
+      position: sticky;
+      top: var(--block-padding);
+    }
+  }
+
+  .home h2 {
+    scroll-margin-top: var(--block-padding);
+  }
+
+  .details,
+  body:has(.home) > footer {
+    display: block;
+    --color-foreground: #fafafa;
+    --color-muted-foreground: #ababab;
+    --color-border: #ffffff20;
+    background-color: #171717;
+    color: var(--color-foreground);
+    background-image: radial-gradient(#ffffff12 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .details .sidebar {
+    /* Leave room for the site footer at the end of the page. */
+    min-height: calc(100svh - 2 * var(--block-padding) - 5.5rem);
+  }
+
+  .details .sidebar a > span {
+    color: var(--color-foreground);
+    background: #ffffff14;
+  }
+
+  .details .sidebar a:hover > span {
+    background: #ffffff24;
+  }
+
+  .details li {
+    border-bottom: 1px solid var(--color-border);
+    font-size: clamp(1rem, 1.28vw, 1.25rem);
+  }
+
+  .details li > * {
+    align-items: center;
+    padding-block: 0.875rem;
+  }
+
+  .details li a:hover {
+    background-color: #ffffff0d;
+  }
+
+  body:has(.home) > footer {
+    margin-top: 0;
+    padding: 0 var(--page-inset) 1rem;
+  }
+
+  body:has(.home) > footer > div {
+    max-width: calc(var(--page-width) - 2 * var(--page-inset));
+  }
+}
