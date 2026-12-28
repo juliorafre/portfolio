@@ -5,7 +5,6 @@ import gsap from "gsap";
 import { Observer } from "gsap/all";
 import Image from "next/image";
 import { useRef } from "react";
-import { useCraftValueRef } from "@/modules/crafts/studio-value";
 import CarouselItem from "./carousel-item";
 
 gsap.registerPlugin(Observer);
@@ -104,7 +103,6 @@ const listOfItems = [
 ];
 
 const CarouselDragable = () => {
-  const tilt = useCraftValueRef("/carousel-dragable");
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useGSAP(
@@ -221,8 +219,7 @@ const CarouselDragable = () => {
             total -= self.deltaX;
             xTo(total);
             const sensitivity = 300;
-            const normalizedDelta =
-              (self.deltaX / W) * sensitivity * tilt.current;
+            const normalizedDelta = (self.deltaX / W) * sensitivity;
             rotateTo(normalizedDelta);
           },
           onDrag: (self) => {
@@ -230,8 +227,7 @@ const CarouselDragable = () => {
             xTo(total);
 
             const sensitivity = 300;
-            const normalizedDelta =
-              (self.deltaX / W) * sensitivity * tilt.current;
+            const normalizedDelta = (self.deltaX / W) * sensitivity;
             rotateTo(-normalizedDelta);
           },
           onRelease: () => {
@@ -272,8 +268,7 @@ const CarouselDragable = () => {
             total += self.deltaX;
             xTo(-total);
             const sensitivity = 200;
-            const normalizedDelta =
-              (self.deltaX / W) * sensitivity * tilt.current;
+            const normalizedDelta = (self.deltaX / W) * sensitivity;
             rotateTo(-normalizedDelta);
           },
           onDrag: (self) => {
@@ -281,8 +276,7 @@ const CarouselDragable = () => {
             xTo(total);
 
             const sensitivity = 200;
-            const normalizedDelta =
-              (self.deltaX / W) * sensitivity * tilt.current;
+            const normalizedDelta = (self.deltaX / W) * sensitivity;
             rotateTo(-normalizedDelta);
           },
           onRelease: () => {

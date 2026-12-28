@@ -7,12 +7,10 @@ import CustomEase from "gsap/CustomEase";
 import InertiaPlugin from "gsap/InertiaPlugin";
 import Image from "next/image";
 import { useRef } from "react";
-import { useCraftValueRef } from "@/modules/crafts/studio-value";
 
 gsap.registerPlugin(useGSAP, InertiaPlugin, CustomEase, CustomBounce);
 
 const InertiaGrid = () => {
-  const inertia = useCraftValueRef("/inertia-grid");
   const rootRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
@@ -67,11 +65,11 @@ const InertiaGrid = () => {
         tl.to(media, {
           inertia: {
             x: {
-              velocity: deltaX * inertia.current,
+              velocity: deltaX * 40,
               end: initialPos.x,
             },
             y: {
-              velocity: deltaY * inertia.current,
+              velocity: deltaY * 40,
               end: initialPos.y,
             },
           },

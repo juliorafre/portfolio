@@ -45,7 +45,7 @@ const MemoryCard = ({
           <div className="perspective-distant relative flex h-full w-full flex-row items-center justify-center">
             <button
               type="button"
-              className="absolute top-0 right-0 m-2 cursor-pointer rounded-full bg-gray-100 p-1 md:m-2 md:p-2"
+              className="absolute top-[var(--edge)] right-[var(--edge)] z-50 grid size-11 cursor-pointer place-items-center rounded-full bg-white shadow-sm"
               onClick={resetSelectedMemory}
             >
               <XIcon className="size-4 text-gray-500" size={20} />
@@ -54,7 +54,7 @@ const MemoryCard = ({
 
             <MotionImage
               alt="Infinite canvas"
-              className="absolute bottom-0 left-0 z-50 mb-4 ml-4 block w-[25%] select-none object-contain drop-shadow-xl"
+              className="absolute bottom-0 left-0 z-50 mb-4 ml-4 block w-[min(25%,28dvh)] select-none object-contain drop-shadow-xl"
               height={300}
               layoutId={layoutId}
               src={`/images/postcards/${selectedMemory.id}/${selectedMemory.id}.png`}
@@ -70,7 +70,7 @@ const MemoryCard = ({
                 transform: "rotateZ(3deg) rotateX(0deg) translateY(0%)",
                 scale: 1,
               }}
-              className="relative z-20 grid aspect-video h-[80%] w-[80%] grid-cols-[50%_1fr] overflow-hidden rounded-xs bg-white p-3 shadow-lg"
+              className="relative z-20 @container grid aspect-video w-[min(92%,132dvh,1100px)] grid-cols-2 grid-rows-1 overflow-hidden rounded-xs bg-white p-[min(1.6vw,2.2dvh,12px)] shadow-lg"
               exit={{
                 transform: "rotateZ(0deg) rotateX(-50deg) translateY(200%)",
                 scale: 0.5,
@@ -113,7 +113,7 @@ const MemoryCard = ({
               {/* Stamp */}
               <Image
                 alt="stamp"
-                className="absolute top-0 right-0 z-50 m-4 block w-[14%] rotate-z-[4deg] select-none object-contain drop-shadow-xl"
+                className="absolute top-0 right-0 z-50 m-[1.5cqw] block w-[14%] rotate-z-[4deg] select-none object-contain drop-shadow-xl"
                 height={500}
                 src={`/images/postcards/${selectedMemory.id}/stamp.png`}
                 width={500}
@@ -122,7 +122,7 @@ const MemoryCard = ({
               {/* Lines */}
               <Image
                 alt="lines"
-                className="absolute top-0 right-0 z-50 m-2 block w-[12%] translate-x-[-65%] translate-y-[20%] select-none object-contain drop-shadow-xl"
+                className="absolute top-0 right-0 z-50 m-[0.75cqw] block w-[12%] translate-x-[-65%] translate-y-[20%] select-none object-contain drop-shadow-xl"
                 height={500}
                 src={"/images/postcards/common/lines.png"}
                 width={500}
@@ -140,28 +140,28 @@ const MemoryCard = ({
                   width={1000}
                 />
               </div>
-              <div className="z-90 grid grid-cols-[70%_1fr] grid-rows-[40%_1fr] overflow-hidden px-4 pb-4">
-                <div className="w-full font-bold font-kalam text-stone-800">
-                  <div className="flex flex-row justify-between text-[9px] md:text-base">
+              <div className="z-90 grid grid-cols-[68%_1fr] grid-rows-[42%_1fr] overflow-hidden px-[1.6cqw] pb-[1.6cqw]">
+                <div className="w-full font-bold font-kalam text-[clamp(8px,2.3cqw,16px)] leading-tight text-stone-800">
+                  <div className="flex flex-row justify-between">
                     <p>Nr° {selectedMemory.id}</p>
                   </div>
-                  <div className="flex flex-row justify-between border-black border-t text-[9px] md:text-base">
+                  <div className="flex flex-row justify-between gap-[0.5cqw] border-black border-t">
                     <p>{memory?.place}</p>
                     <p>{memory?.month}</p>
                   </div>
-                  <div className="whitespace-nowrap border-black border-t text-[9px] last:border-b md:text-base">
+                  <div className="border-black border-t last:border-b">
                     <p>{memory?.subtitle}</p>
                   </div>
                 </div>
                 <div className="relative col-span-2 col-start-1 row-start-2">
                   <Image
                     alt="lines-2"
-                    className="absolute top-0 right-0 z-50 m-2 block w-full select-none object-contain drop-shadow-xl"
+                    className="absolute top-0 right-0 z-50 block w-full select-none object-contain drop-shadow-xl"
                     height={600}
                     src={"/images/postcards/common/lines-2.png"}
                     width={600}
                   />
-                  <p className="mt-1 max-w-[78ch] overflow-ellipsis font-kalam text-[10px] leading-[1.2rem] md:text-lg md:leading-[2.8rem]">
+                  <p className="mt-[0.5cqw] font-kalam text-[clamp(9px,2.8cqw,18px)] leading-[1.45]">
                     {memory?.comment}
                   </p>
                 </div>

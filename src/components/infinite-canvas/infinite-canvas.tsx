@@ -6,7 +6,6 @@ import CustomEase from "gsap/CustomEase";
 import { Observer } from "gsap/Observer";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useState } from "react";
-import { useCraftValueRef } from "@/modules/crafts/studio-value";
 import InfiniteVeil from "./infinite-veil";
 import MemoryCard from "./memory-card";
 import MemoryGrid from "./memory-grid";
@@ -19,7 +18,6 @@ interface MemoryCardProps {
 }
 
 const InfiniteCanvas = () => {
-  const speed = useCraftValueRef("/infinite-canvas");
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedMemory, setSelectedMemory] = useState<MemoryCardProps | null>(
     null,
@@ -59,8 +57,8 @@ const InfiniteCanvas = () => {
             ease: "elastic.out(1,1.5)",
             delay: 1,
             stagger: {
-              each: 0.1,
-              grid: [5, 6],
+              amount: 1.4,
+              grid: [12, 10],
               from: "start",
             },
           },
@@ -85,11 +83,20 @@ const InfiniteCanvas = () => {
         });
 
         // X axis
-        let halfX = container.clientWidth / 2;
-        let halfY = container.clientHeight / 2;
-        resize = new ResizeObserver(() => {
-          halfX = container.clientWidth / 2;
-          halfY = container.clientHeight / 2;
+        let halfX = container.getBoundingClientRect().width / 2;
+        let halfY = container.getBoundingClientRect().height / 2;
+        resize = new ResizeObserver(([entry]) => {
+          halfX = entry.contentRect.width / 2;
+          halfY = entry.contentRect.height / 2;
+          // Re-wrap a panned grid when the viewport rotates or shrinks.
+          const x = Number(gsap.getProperty(container, "x"));
+          const y = Number(gsap.getProperty(container, "y"));
+          if (x < -halfX || y < -halfY) {
+            gsap.set(container, {
+              x: gsap.utils.wrap(-halfX, 0, x),
+              y: gsap.utils.wrap(-halfY, 0, y),
+            });
+          }
         });
         resize.observe(container);
         const xTo = gsap.quickTo(container, "x", {
@@ -148,16 +155,15 @@ const InfiniteCanvas = () => {
           type: "wheel,touch,pointer", // Handles wheel, touch, and drag
           dragMinimum: 5,
           onChangeX: (self) => {
-            if (self.event.type === "wheel")
-              incrX -= (self.deltaX * speed.current) / 2;
-            else incrX += self.deltaX * speed.current;
+            if (self.event.type === "wheel") incrX -= self.deltaX;
+            else incrX += self.deltaX * 2;
 
             xTo(incrX); // smoothly animate to the new x position
           },
           onChangeY: (self) => {
             if (self.event.type === "wheel")
-              incrY -= (self.deltaY * speed.current) / 2; // Update incrY based on the vertical movement
-            else incrY += self.deltaY * speed.current;
+              incrY -= self.deltaY; // Update incrY based on the vertical movement
+            else incrY += self.deltaY * 2;
 
             yTo(incrY); // Smoothly animate to the new y position
           },
@@ -177,42 +183,38 @@ const InfiniteCanvas = () => {
   );
 
   return (
-    <div className="smooth-infinite-wrapper">
-      <div className="smooth-infinite-content">
-        <div
-          className="@container/wrapper relative inset-shadow-2xl aspect-video w-full overflow-hidden overscroll-contain rounded-2xl border border-neutral-300 bg-neutral-200"
-          id="infinite-canvas"
-        >
-          {/* Memory Card Item */}
-          <MemoryCard
-            resetSelectedMemory={resetSelectedMemory}
-            selectedMemory={selectedMemory}
-          />
+    <div
+      className="fixed inset-0 overflow-hidden overscroll-none bg-neutral-200 [--cell:max(20vw,18dvh)]"
+      id="infinite-canvas"
+    >
+      {/* Memory Card Item */}
+      <MemoryCard
+        resetSelectedMemory={resetSelectedMemory}
+        selectedMemory={selectedMemory}
+      />
 
-          {/* Veil - Title */}
-          <InfiniteVeil />
+      {/* Veil - Title */}
+      <InfiniteVeil />
 
-          {/* Infinite Canvas */}
-          <div
-            className="infinite-wrapper grid grid-cols-2 will-change-transform"
-            ref={containerRef}
-            style={{
-              width: "max-content",
-            }}
-          >
-            {[1, 2, 3, 4].map((index) => {
-              const isAriaHidden = index !== 1;
-              return (
-                <MemoryGrid
-                  handleMemoryClick={handleMemoryClick}
-                  idPrefix={index}
-                  isAriaHidden={isAriaHidden}
-                  key={index}
-                />
-              );
-            })}
-          </div>
-        </div>
+      {/* Infinite Canvas */}
+      <div
+        className="infinite-wrapper grid grid-cols-2 will-change-transform"
+        ref={containerRef}
+        style={{
+          width: "max-content",
+        }}
+      >
+        {[1, 2, 3, 4].map((index) => {
+          const isAriaHidden = index !== 1;
+          return (
+            <MemoryGrid
+              handleMemoryClick={handleMemoryClick}
+              idPrefix={index}
+              isAriaHidden={isAriaHidden}
+              key={index}
+            />
+          );
+        })}
       </div>
     </div>
   );

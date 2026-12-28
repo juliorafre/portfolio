@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { isCraft } from "@/modules/crafts/studio-settings";
+import { isCraft } from "@/modules/crafts/paths";
 import { DesktopHeader } from "./desktop-header";
 import { MobileHeader } from "./mobile-header";
 

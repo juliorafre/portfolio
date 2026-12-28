@@ -5,7 +5,6 @@ import gsap from "gsap";
 import Draggable from "gsap/Draggable";
 import InertiaPlugin from "gsap/InertiaPlugin";
 import { useRef } from "react";
-import { useCraftValueRef } from "@/modules/crafts/studio-value";
 import Product from "./product";
 
 gsap.registerPlugin(Draggable, InertiaPlugin);
@@ -44,7 +43,6 @@ const images = [
 ];
 
 const FiniteCanvas = () => {
-  const speed = useCraftValueRef("/finite-canvas");
   const containerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -95,8 +93,8 @@ const FiniteCanvas = () => {
       const eventWheel = (e: WheelEvent) => {
         e.preventDefault();
 
-        const deltaX = -e.deltaX * speed.current;
-        const deltaY = -e.deltaY * speed.current;
+        const deltaX = -e.deltaX * 7;
+        const deltaY = -e.deltaY * 7;
 
         const currentX = gsap.getProperty(grid, "x") as number;
         const currentY = gsap.getProperty(grid, "y") as number;

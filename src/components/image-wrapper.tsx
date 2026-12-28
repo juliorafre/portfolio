@@ -6,13 +6,13 @@ import Image, { type ImageProps } from "next/image";
 import { Dialog } from "radix-ui";
 import { useCallback, useMemo, useState } from "react";
 import { cn } from "@/lib";
-import { useCraftValue } from "@/modules/crafts/studio-value";
 
 const MotionImage = motion.create(Image, { forwardMotionProps: false });
 
-const defaultTransition = {
+const sharedTransition = {
   type: "spring",
   bounce: 0.15,
+  duration: 0.4,
 } as const;
 
 type ImageWrapperProps = Readonly<
@@ -35,10 +35,6 @@ const ImageWrapper = ({
   disablePreview = false,
   ...imageProps
 }: ImageWrapperProps) => {
-  const sharedTransition = {
-    ...defaultTransition,
-    duration: useCraftValue("/image-preview"),
-  };
   const [isOpen, setIsOpen] = useState(false);
 
   const imageId = `image-${imageProps.alt}`;

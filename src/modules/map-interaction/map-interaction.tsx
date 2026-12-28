@@ -4,7 +4,6 @@ import { MapIcon, XIcon } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { useCraftValue } from "@/modules/crafts/studio-value";
 import "mapbox-gl/dist/mapbox-gl.css";
 
 const Mapbox = dynamic(() => import("./mapbox"), {
@@ -20,7 +19,6 @@ const Mapbox = dynamic(() => import("./mapbox"), {
 });
 
 const MapInteraction = () => {
-  const duration = useCraftValue("/map-interaction");
   const [isOpen, setIsOpen] = useState(false);
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
   const [isMapLoaded, setIsMapLoaded] = useState(false);
@@ -87,7 +85,7 @@ const MapInteraction = () => {
               layout
               layoutId="map-interaction"
               transition={{
-                duration,
+                duration: 0.45,
                 type: "spring",
                 bounce: 0.3,
                 ease: "easeInOut",
