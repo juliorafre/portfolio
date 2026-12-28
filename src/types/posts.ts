@@ -15,6 +15,11 @@ interface CaseStudyMetadata {
   stage: string;
 }
 
+interface SocialImage {
+  src: string;
+  alt: string;
+}
+
 interface PostMetadata extends Partial<CaseStudyMetadata> {
   title: string;
   abstract: string;
@@ -22,6 +27,7 @@ interface PostMetadata extends Partial<CaseStudyMetadata> {
   author: string;
   tags: string[];
   published: boolean;
+  socialImage?: SocialImage;
   slug: string;
   type: "journal" | "blog";
 }

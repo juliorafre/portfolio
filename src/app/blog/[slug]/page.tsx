@@ -12,13 +12,21 @@ import {
 } from "@/lib/seo";
 import type { PostMetadata } from "@/types";
 
-const DEFAULT_IMAGE = absoluteUrl("/opengraph-image.png");
+function getPostImage(post: PostMetadata, content: string) {
+  if (post.socialImage) {
+    return {
+      url: absoluteUrl(post.socialImage.src),
+      alt: post.socialImage.alt,
+      width: 1200,
+      height: 630,
+    };
+  }
 
-/** First remote image in the MDX body, used as the post's social/structured-data image. */
-const getPostImage = (content: string) =>
-  content.match(
-    /src=["'](https:\/\/[^"']+\.(?:png|jpe?g|webp|gif))["']/i,
-  )?.[1] ?? DEFAULT_IMAGE;
+  const src = content.match(
+    /\bsrc=["']((?:https:\/\/|\/(?!\/))[^"']+\.(?:png|jpe?g|webp|gif))["']/i,
+  )?.[1];
+  return { url: absoluteUrl(src ?? "/opengraph-image.png"), alt: post.title };
+}
 
 export async function generateStaticParams() {
   // Evaluate this generateStaticParams function is needed?
@@ -37,7 +45,7 @@ export const generateMetadata = async ({
   const { slug } = await params;
   const { frontmatter, content } = await loadBlogPost(slug);
   const post = frontmatter as PostMetadata & { lastModified?: string };
-  const image = getPostImage(content);
+  const image = getPostImage(post, content);
 
   return {
     title: post.title,
@@ -72,7 +80,7 @@ export const generateMetadata = async ({
       authors: [post.author],
       section: post.type === "journal" ? "Journal" : "Blog",
       tags: post.tags,
-      images: [{ url: image, alt: post.title }],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
@@ -122,7 +130,7 @@ const BlogPostPage = async ({
     url: postUrl,
     headline: title,
     description: abstract,
-    image: getPostImage(content),
+    image: getPostImage(post, content).url,
     datePublished: publishedOn,
     dateModified: post.lastModified || publishedOn,
     keywords: tags?.join(", "),

@@ -20,6 +20,18 @@
 - **Gray Matter** - Frontmatter parsing for blog metadata
 - **Case Studies** - Detailed project documentation and analysis
 
+#### Social previews
+
+Add a 1200 × 630 cover to `public/images/blog/covers/` and set `socialImage` in the post’s MDX frontmatter. The same image appears in X cards, Open Graph previews and article structured data.
+
+```yaml
+socialImage:
+  src: /images/blog/covers/thermal-heatmap.jpg
+  alt: The Kyoki logo glowing in pink, gold and deep blue beside the SVG heatmap palette.
+```
+
+Without a cover, the post uses its first local or HTTPS image with a literal `src`, then the site preview as a fallback.
+
 ### 🎨 Design & UX
 - **Responsive Design** - Mobile-first approach with Tailwind CSS
 - **Dark/Light Themes** - Seamless theme switching
