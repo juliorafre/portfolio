@@ -16,24 +16,21 @@ function TextParallax() {
   });
 
   useEffect(() => {
+    let rafId: number;
     function update(time: number) {
       lenisRef.current?.lenis?.raf(time);
-      requestAnimationFrame(update);
+      rafId = requestAnimationFrame(update);
     }
 
-    const rafId = requestAnimationFrame(update);
+    rafId = requestAnimationFrame(update);
 
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  useEffect(() => {
-    console.log(scrollYProgress);
-  }, [scrollYProgress]);
-
   return (
     <ReactLenis options={{ autoRaf: false }} ref={lenisRef} root>
       <div className="overflow-hidden font-[Regular]">
-        <div className="flex h-[70vh] w-screen items-center justify-center">
+        <div className="flex h-[38vh] w-full items-center justify-center">
           <p className="font-bold font-sans text-black text-xl">Scroll down</p>
         </div>
         <div ref={container}>
@@ -56,8 +53,8 @@ function TextParallax() {
             src="/images/samples/3.jpg"
           />
         </div>
-        <div className="flex h-[70vh] w-screen items-center justify-center">
-          <p className="font-bold font-sans text-black text-xl">Scroll down</p>
+        <div className="flex h-[75vh] w-full items-center justify-center">
+          <p className="font-bold font-sans text-black text-xl">Scroll up</p>
         </div>
       </div>
     </ReactLenis>

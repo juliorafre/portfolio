@@ -11,7 +11,7 @@ const TextGradientOnScrollScreen = () => {
     <div>
       <div className="flex items-center justify-center p-2">
         <ToggleGroup
-          onValueChange={(value) => setIsWithMotion(value)}
+          onValueChange={(value) => value && setIsWithMotion(value)}
           type="single"
           value={isWithMotion}
         >

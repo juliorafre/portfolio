@@ -9,6 +9,9 @@ body:has(.studio) {
   position: fixed;
   inset: 0;
   display: grid;
+}
+.studio,
+.chrome {
   color-scheme: light;
   background: white;
   color: #171719;
@@ -21,7 +24,7 @@ body:has(.studio) {
 .studio[data-open="true"] {
   grid-template-columns: minmax(0, 1fr) 376px;
 }
-.studio :is(button, a) {
+:is(.studio, .chrome) :is(button, a) {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -30,9 +33,11 @@ body:has(.studio) {
   border-radius: 99px;
   cursor: pointer;
   font-weight: 500;
-  transition: background-color 160ms;
+  transition:
+    background-color 160ms,
+    color 160ms;
 }
-.studio :focus-visible {
+:is(.studio, .chrome) :focus-visible {
   outline: 2px solid #3564e4;
   outline-offset: 2px;
 }
@@ -90,7 +95,7 @@ body:has(.studio) {
   width: 38px;
   padding: 0;
 }
-.studio :is(button, a):hover {
+:is(.studio, .chrome) :is(button, a):hover {
   background: var(--surface);
 }
 .tools button[aria-expanded="true"],

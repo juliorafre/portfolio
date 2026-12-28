@@ -7,10 +7,12 @@ import CustomEase from "gsap/CustomEase";
 import InertiaPlugin from "gsap/InertiaPlugin";
 import Image from "next/image";
 import { useRef } from "react";
+import { useCraftValueRef } from "@/modules/crafts/studio-value";
 
 gsap.registerPlugin(useGSAP, InertiaPlugin, CustomEase, CustomBounce);
 
 const InertiaGrid = () => {
+  const inertia = useCraftValueRef("/inertia-grid");
   const rootRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
@@ -65,11 +67,11 @@ const InertiaGrid = () => {
         tl.to(media, {
           inertia: {
             x: {
-              velocity: deltaX * 40,
+              velocity: deltaX * inertia.current,
               end: initialPos.x,
             },
             y: {
-              velocity: deltaY * 40,
+              velocity: deltaY * inertia.current,
               end: initialPos.y,
             },
           },
@@ -94,11 +96,7 @@ const InertiaGrid = () => {
   });
 
   return (
-    <div
-      className="mx-auto h-full w-full max-w-3xl"
-      id="inertia-grid"
-      ref={rootRef}
-    >
+    <div className="mx-auto w-full max-w-3xl" id="inertia-grid" ref={rootRef}>
       {/* <div className="grid grid-cols-2 gap-6 p-10 md:grid-cols-4">
         {Array.from({ length: 12 }).map((_, index) => (
           <div className="media rounded-lg will-change-transform" key={index}>
@@ -116,7 +114,7 @@ const InertiaGrid = () => {
         <div
           className="media rounded-lg will-change-transform"
           style={{
-            transform: "rotate(4deg) translateX(100px)",
+            transform: "rotate(4deg) translateX(50%)",
           }}
         >
           <Image
@@ -130,7 +128,7 @@ const InertiaGrid = () => {
         <div
           className="media rounded-lg will-change-transform"
           style={{
-            transform: "translateY(-20px) rotate(-8deg) translateX(30px)",
+            transform: "translateY(-20px) rotate(-8deg) translateX(15%)",
           }}
         >
           <Image
@@ -144,7 +142,7 @@ const InertiaGrid = () => {
         <div
           className="media rounded-lg will-change-transform"
           style={{
-            transform: "rotate(8deg) translateX(-30px)",
+            transform: "rotate(8deg) translateX(-15%)",
           }}
         >
           <Image
@@ -158,7 +156,7 @@ const InertiaGrid = () => {
         <div
           className="media rounded-lg will-change-transform"
           style={{
-            transform: "translateX(-100px) translateY(-0px) rotate(-6deg)",
+            transform: "translateX(-50%) translateY(-0px) rotate(-6deg)",
           }}
         >
           <Image
