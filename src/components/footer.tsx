@@ -2,7 +2,7 @@
 
 import { CopyrightIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { isCraft } from "@/modules/crafts/studio-settings";
+import { isCraft } from "@/modules/crafts/paths";
 
 interface FooterProps {
   className?: string;

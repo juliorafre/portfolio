@@ -2,8 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { isCraft } from "@/modules/crafts/paths";
 import CraftStudio from "@/modules/crafts/studio";
-import { isCraft } from "@/modules/crafts/studio-settings";
 
 export default function Layout({ children }: { children: ReactNode }) {
   const path = usePathname();

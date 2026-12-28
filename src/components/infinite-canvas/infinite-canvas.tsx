@@ -6,7 +6,6 @@ import CustomEase from "gsap/CustomEase";
 import { Observer } from "gsap/Observer";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useState } from "react";
-import { useCraftValueRef } from "@/modules/crafts/studio-value";
 import InfiniteVeil from "./infinite-veil";
 import MemoryCard from "./memory-card";
 import MemoryGrid from "./memory-grid";
@@ -19,7 +18,6 @@ interface MemoryCardProps {
 }
 
 const InfiniteCanvas = () => {
-  const speed = useCraftValueRef("/infinite-canvas");
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedMemory, setSelectedMemory] = useState<MemoryCardProps | null>(
     null,
@@ -148,16 +146,15 @@ const InfiniteCanvas = () => {
           type: "wheel,touch,pointer", // Handles wheel, touch, and drag
           dragMinimum: 5,
           onChangeX: (self) => {
-            if (self.event.type === "wheel")
-              incrX -= (self.deltaX * speed.current) / 2;
-            else incrX += self.deltaX * speed.current;
+            if (self.event.type === "wheel") incrX -= self.deltaX;
+            else incrX += self.deltaX * 2;
 
             xTo(incrX); // smoothly animate to the new x position
           },
           onChangeY: (self) => {
             if (self.event.type === "wheel")
-              incrY -= (self.deltaY * speed.current) / 2; // Update incrY based on the vertical movement
-            else incrY += self.deltaY * speed.current;
+              incrY -= self.deltaY; // Update incrY based on the vertical movement
+            else incrY += self.deltaY * 2;
 
             yTo(incrY); // Smoothly animate to the new y position
           },

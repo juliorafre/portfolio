@@ -9,14 +9,12 @@ import {
 } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "lenis/dist/lenis.css";
-import { useCraftValue } from "@/modules/crafts/studio-value";
 
 const text = `We don't do bosses or bureaucracy. Yeah, we've read Laloux and dig the whole teal organization thing, but we're not here to preach about it - we just know that treating people like actual
 humans who can manage their own work gets better results than playing corporate politics. Everyone here has the freedom to speak their mind, and bring their whole self to work (crazy ideas and
 weird jokes included). We evolve as we go because that's what smart teams do.`;
 
 const TextGradientOnScrollWithMotion = () => {
-  const opacity = useCraftValue("/text-gradient-on-scroll");
   const containerRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<LenisRef>(null);
@@ -76,10 +74,10 @@ const TextGradientOnScrollWithMotion = () => {
 
       return (
         <motion.span
-          animate={{ opacity: isVisible ? 1 : opacity }}
+          animate={{ opacity: isVisible ? 1 : 0.33 }}
           className="leading-snug"
           data-trigger={triggerPoint}
-          initial={{ opacity: prefersReducedMotion ? 1 : opacity }}
+          initial={{ opacity: prefersReducedMotion ? 1 : 0.33 }}
           key={`${word}_${
             // biome-ignore lint/suspicious/noArrayIndexKey: TODO resolve key
             index
@@ -97,7 +95,7 @@ const TextGradientOnScrollWithMotion = () => {
         </motion.span>
       );
     });
-  }, [words, visibleIndices, prefersReducedMotion, opacity]);
+  }, [words, visibleIndices, prefersReducedMotion]);
 
   return (
     <ReactLenis options={{ autoRaf: false }} ref={lenisRef} root>

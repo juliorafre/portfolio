@@ -9,12 +9,10 @@ import Image from "next/image";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { randomBetween } from "@/lib";
 import { sampleClothes } from "@/modules/carousel/data/sample.data";
-import { useCraftValue } from "@/modules/crafts/studio-value";
 
 gsap.registerPlugin(Observer, useGSAP, ScrollTrigger);
 
 const ImageShowcase = () => {
-  const size = useCraftValue("/image-showcase");
   const [key, setKey] = useState(0);
   const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -101,7 +99,7 @@ const ImageShowcase = () => {
               opacity: 0,
             }}
           >
-            <div className="size-full" style={{ scale: size / 100 }}>
+            <div className="size-full">
               <Image
                 alt={img.alt}
                 className="pointer-events-none h-full w-full object-contain drop-shadow-xl"

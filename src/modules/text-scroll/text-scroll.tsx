@@ -8,8 +8,8 @@ import {
   useTransform,
 } from "motion/react";
 import { useRef, useState } from "react";
-import { useCraftValue } from "@/modules/crafts/studio-value";
 
+const dragFactor = 0.01;
 const menuItems = [
   "Eero Aarnio Ball Chair",
   "Verner Panton Chair",
@@ -46,7 +46,6 @@ const menuItems = [
 const angleIncrement = 360 / menuItems.length;
 
 export default function DraggableCurvedMenu() {
-  const dragFactor = useCraftValue("/draggable-curved") * 0.01;
   const controls = useAnimation();
   const rotation = useMotionValue(0);
   const containerRef = useRef<HTMLDivElement>(null);

@@ -6,14 +6,12 @@ import type { LenisRef } from "lenis/react";
 import { ReactLenis } from "lenis/react";
 import { useCallback, useEffect, useRef } from "react";
 import "lenis/dist/lenis.css";
-import { useCraftValue } from "@/modules/crafts/studio-value";
 
 const text = `We don't do bosses or bureaucracy. Yeah, we've read Laloux and dig the whole teal organization thing, but we're not here to preach about it - we just know that treating people like actual
 humans who can manage their own work gets better results than playing corporate politics. Everyone here has the freedom to speak their mind, and bring their whole self to work (crazy ideas and
 weird jokes included). We evolve as we go because that's what smart teams do.`;
 
 const TextGradientOnScroll = () => {
-  const opacity = useCraftValue("/text-gradient-on-scroll");
   const containerRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const wordsRef = useRef<(HTMLSpanElement | null)[]>([]);
@@ -27,7 +25,7 @@ const TextGradientOnScroll = () => {
 
     return gsap.fromTo(
       wordsRef.current,
-      { opacity },
+      { opacity: 0.2 },
       {
         scrollTrigger: {
           trigger: containerRef.current,
@@ -41,7 +39,7 @@ const TextGradientOnScroll = () => {
         stagger: 0.02,
       },
     );
-  }, [opacity]);
+  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -69,7 +67,7 @@ const TextGradientOnScroll = () => {
       ref={(el) => {
         wordsRef.current[index] = el;
       }}
-      style={{ opacity }}
+      style={{ opacity: 0.2 }}
     >
       {word}{" "}
     </span>
