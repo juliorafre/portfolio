@@ -22,6 +22,7 @@
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: clamp(3rem, 5vw, 7rem);
+    width: 100%;
     max-width: var(--page-width);
     padding: var(--block-padding) var(--page-inset);
     margin-inline: auto;
@@ -44,17 +45,18 @@
     scroll-margin-top: var(--block-padding);
   }
 
-  .sidebar h1 > span:first-child,
-  .sidebar h2 {
+  .sidebar h1 > span:first-child {
     font-size: clamp(1.75rem, 2.25vw, 2.375rem);
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.035em;
   }
 
-  .details .sidebar {
-    /* Leave room for the site footer at the end of the page. */
-    min-height: calc(100svh - 2 * var(--block-padding) - 5.5rem);
+  .details h2 {
+    font-size: clamp(1.625rem, 2vw, 2rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
   }
 
   .details li {
@@ -65,14 +67,5 @@
   .details li > * {
     align-items: center;
     padding-block: 0.875rem;
-  }
-
-  body:has(.home) > footer {
-    margin-top: 0;
-    padding: 0 var(--page-inset) 1rem;
-  }
-
-  body:has(.home) > footer > div {
-    max-width: calc(var(--page-width) - 2 * var(--page-inset));
   }
 }

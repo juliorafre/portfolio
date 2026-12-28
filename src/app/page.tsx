@@ -102,7 +102,7 @@ type SectionProps = {
 const Section = ({ id, title, className, children }: SectionProps) => (
   <section aria-labelledby={id} className={className}>
     <h2
-      className="mb-4 font-medium text-muted-foreground text-sm lg:text-foreground lg:text-[clamp(1.375rem,1.75vw,1.75rem)] lg:leading-tight lg:tracking-tight"
+      className="mb-4 font-medium text-muted-foreground text-sm lg:text-foreground"
       id={id}
     >
       {title}

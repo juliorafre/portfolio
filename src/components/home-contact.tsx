@@ -1,5 +1,6 @@
 import { AUTHOR, SOCIAL_PROFILES } from "@/lib/seo";
 import CopyEmail from "./copy-email";
+import { Footer } from "./footer";
 import { RRSSLink } from "./rrss-link";
 
 const profiles = ["GitHub", "LinkedIn", "X"] as const;
@@ -35,6 +36,7 @@ export default function HomeContact({ className }: HomeContactProps) {
           </RRSSLink>
         ))}
       </div>
+      <Footer className="mt-3 mb-6 py-3.5 md:mb-0 lg:mt-0 lg:py-0" />
     </section>
   );
 }
