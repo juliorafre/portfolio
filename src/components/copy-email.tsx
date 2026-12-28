@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useCopySound } from "./home-sounds";
 
 export interface CopyEmailProps {
   email: string;
 }
 
 export function useCopyEmail(email: string) {
+  const playCopySound = useCopySound();
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
 
   useEffect(() => {
@@ -19,10 +21,12 @@ export function useCopyEmail(email: string) {
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(email);
-      setStatus("copied");
     } catch {
       setStatus("error");
+      return;
     }
+    setStatus("copied");
+    playCopySound();
   }
 
   return { status, copyEmail };

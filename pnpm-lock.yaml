@@ -12,6 +12,9 @@ importers:
 
   .:
     dependencies:
+      '@anaarsonist/ruido':
+        specifier: 0.2.4
+        version: 0.2.4(react@19.2.1)
       '@gsap/react':
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.13.0)(react@19.2.1)
@@ -208,6 +211,17 @@ packages:
   '@alloc/quick-lru@5.2.0':
     resolution: {integrity: sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==}
     engines: {node: '>=10'}
+
+  '@anaarsonist/ruido@0.2.4':
+    resolution: {integrity: sha512-UyNgeq6W11hl2yO0lRcBcrXDpfuWEPXS241dS1+/p9LY+fJUOEDH6oUT0eioVjkEW80bp+SQocn57+hZaLhLvQ==}
+    peerDependencies:
+      react: '>=18'
+      vue: '>=3'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      vue:
+        optional: true
 
   '@babel/code-frame@7.27.1':
     resolution: {integrity: sha512-cjQ7ZlQ0Mv3b47hABuTevyTuYN4i+loJKGeV9flcCgIK37cCXRh+L1bd3iBHlynerhQ7BhCkn2BPbQUL+rGqFg==}
@@ -5083,6 +5097,10 @@ packages:
 snapshots:
 
   '@alloc/quick-lru@5.2.0': {}
+
+  '@anaarsonist/ruido@0.2.4(react@19.2.1)':
+    optionalDependencies:
+      react: 19.2.1
 
   '@babel/code-frame@7.27.1':
     dependencies:
