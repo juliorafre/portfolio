@@ -3,7 +3,7 @@ import type { PostMetadata } from "@/types";
 
 const BlogHeader = (props: PostMetadata) => {
   return (
-    <section className="post-header">
+    <section className="post-header md:px-0">
       <div className="flex flex-col space-y-2">
         <time
           className="block font-jetbrains-mono font-semibold text-muted-foreground"
