@@ -51,7 +51,7 @@ export default function HeatmapStudio() {
       style={{ backgroundColor: hex(settings.palette[0]) }}
     >
       <div className={styles.stage}>
-        <div className={styles.title}>
+        <div data-rise="first" className={styles.title}>
           <Link href="/#crafts-label" aria-label="Back to Crafts">
             <ArrowLeft size={17} />
           </Link>
@@ -60,7 +60,7 @@ export default function HeatmapStudio() {
             <BookOpen size={15} aria-hidden="true" /> Tutorial
           </Link>
         </div>
-        <div className={styles.artwork}>
+        <div data-rise="second" className={styles.artwork}>
           <div
             style={{
               width: `min(${settings.width}px, 100cqw, 174cqh)`,
@@ -77,7 +77,7 @@ export default function HeatmapStudio() {
             )}
           </div>
         </div>
-        <div className={styles.tools}>
+        <div data-rise="third" className={styles.tools}>
           <button
             className={styles.playback}
             type="button"

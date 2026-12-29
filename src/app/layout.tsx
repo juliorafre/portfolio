@@ -15,6 +15,7 @@ import Script from "next/script";
 import SiteFooter from "@/components/footer";
 // import LenisInit from '@/components/lenis-init';
 import Header from "@/components/header";
+import PageTransition from "@/components/page-transition";
 import { AUTHOR, SITE_URL } from "@/lib/seo";
 
 const instrumentSerif = Instrument_Serif({
@@ -150,11 +151,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      style={{ viewTransitionName: "portfolio-page" }}
+    >
       <body
         className={`${instrumentSerif.variable} ${crimsonPro.variable} ${inter.variable} ${jetBrainsMono.variable} ${amaticSC.variable} ${kalam.variable} grid grid-rows-[auto_1fr_auto] overflow-y-scroll bg-[#F7F7F7] pb-15 font-inter antialiased md:pb-0 dark:bg-background-dark`}
       >
         {/*  <LenisInit /> */}
+        <PageTransition />
         <Header />
         <main className="relative row-start-2 min-h-dvh min-w-0 md:min-h-max">
           {children}

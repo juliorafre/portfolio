@@ -3,7 +3,7 @@
 import {
   type HTMLAttributes,
   type ReactNode,
-  useEffect,
+  useLayoutEffect,
   useState,
 } from "react";
 
@@ -30,7 +30,15 @@ export function AnimationOrchestrator({
 }: AnimationOrchestratorProps) {
   const [currentAnimationClass, setCurrentAnimationClass] = useState("");
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // The native transition already animates each incoming element.
+    if (
+      CSS.supports("selector(:active-view-transition)") &&
+      document.documentElement.matches(":active-view-transition")
+    ) {
+      setCurrentAnimationClass("route-ready");
+      return;
+    }
     if (typeof window !== "undefined") {
       // Ensure sessionStorage is available
       if (sessionStorage.getItem(sessionKey) !== "true") {

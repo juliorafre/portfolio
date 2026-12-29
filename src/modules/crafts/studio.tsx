@@ -17,16 +17,18 @@ export default function CraftStudio({ path, children }: StudioProps) {
   return (
     <div className={styles.workspace}>
       <div className={ui.chrome}>
-        <div className={`${ui.title} ${styles.title}`}>
+        <div data-rise="first" className={`${ui.title} ${styles.title}`}>
           <Link href="/#crafts-label" aria-label="Back to Crafts">
             <ArrowLeft size={17} />
           </Link>
           <h1>{experiments[path].title}</h1>
         </div>
       </div>
-      <div className={styles.stage}>{children}</div>
+      <div data-rise="second" className={styles.stage}>
+        {children}
+      </div>
       {path === "/image-showcase" && (
-        <p className={styles.credit}>
+        <p data-rise="third" className={styles.credit}>
           Inspired by{" "}
           <a href="https://x.com/bartek_marzec/status/1835432359815958530">
             @bartek_marzec
@@ -35,12 +37,12 @@ export default function CraftStudio({ path, children }: StudioProps) {
         </p>
       )}
       {path === "/image-preview" && (
-        <p className={styles.credit}>
+        <p data-rise="third" className={styles.credit}>
           Inspired by <a href="https://x.com/jakubkrehel">@jakubkrehel</a>
         </p>
       )}
       {path === "/map-interaction" && (
-        <p className={styles.credit}>
+        <p data-rise="third" className={styles.credit}>
           Inspired by <a href="https://x.com/nitishkmrk">@nitishkmrk</a>
         </p>
       )}

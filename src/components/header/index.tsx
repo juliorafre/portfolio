@@ -11,7 +11,11 @@ const ROUTES_WITHOUT_HEADER = new Set(["/", "/thermal-heatmap"]);
 const Header = () => {
   const pathname = usePathname();
 
-  if (ROUTES_WITHOUT_HEADER.has(pathname) || isCraft(pathname)) {
+  if (
+    ROUTES_WITHOUT_HEADER.has(pathname) ||
+    isCraft(pathname) ||
+    pathname.startsWith("/blog/")
+  ) {
     return null;
   }
 

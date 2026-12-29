@@ -1,4 +1,6 @@
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import BlogHeader from "@/components/blog-header";
 import { getBlogPostList, loadBlogPost } from "@/lib/file-helper";
@@ -148,7 +150,26 @@ const BlogPostPage = async ({
   };
 
   return (
-    <article className="mx-auto mt-10 w-full md:mt-6">
+    <article className="mx-auto w-full pt-3 md:pt-6">
+      <nav
+        aria-label="Article"
+        className="sticky top-3 z-40 mb-9 ml-3 flex w-fit items-center gap-1 rounded-full border border-border bg-background/95 p-1 text-sm font-medium shadow-sm backdrop-blur-md md:top-6 md:ml-6"
+      >
+        <Link
+          className="flex min-h-10 items-center gap-2 rounded-full px-3 transition-colors hover:bg-muted"
+          href="/#journal-label"
+        >
+          <ArrowLeft aria-hidden="true" size={17} /> Journal
+        </Link>
+        {slug === "thermal-heatmap" && (
+          <Link
+            href="/thermal-heatmap"
+            className="flex min-h-10 items-center gap-1 rounded-full bg-muted px-3 transition-colors hover:bg-foreground/10"
+          >
+            Live demo <ArrowUpRight aria-hidden="true" size={15} />
+          </Link>
+        )}
+      </nav>
       <script
         // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD structured data, not user input
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
