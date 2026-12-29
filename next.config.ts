@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
+    viewTransition: true,
     mdxRs: true,
     optimizePackageImports: ["@react-three/drei", "@react-three/fiber", "gsap"],
   },
