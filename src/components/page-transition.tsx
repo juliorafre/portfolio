@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState, ViewTransition } from "react";
+import MobilePageTransition from "./mobile-page-transition";
 
 export default function PageTransition() {
   const pathname = usePathname();
@@ -31,7 +32,7 @@ export default function PageTransition() {
     };
   }, []);
 
-  if (!enabled) return null;
+  if (!enabled) return <MobilePageTransition pathname={pathname} />;
   return (
     <ViewTransition key={pathname} name="route-change">
       <span aria-hidden="true" className="pointer-events-none fixed size-px" />
