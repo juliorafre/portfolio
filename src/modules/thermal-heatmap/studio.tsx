@@ -60,7 +60,7 @@ export default function HeatmapStudio() {
             <BookOpen size={15} aria-hidden="true" /> Tutorial
           </Link>
         </div>
-        <div data-rise="second" className={styles.artwork}>
+        <div data-mobile-block="" data-rise="second" className={styles.artwork}>
           <div
             style={{
               width: `min(${settings.width}px, 100cqw, 174cqh)`,

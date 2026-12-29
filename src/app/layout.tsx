@@ -151,21 +151,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      style={{ viewTransitionName: "portfolio-page" }}
-    >
+    <html lang="en" data-scroll-behavior="smooth">
       <body
         className={`${instrumentSerif.variable} ${crimsonPro.variable} ${inter.variable} ${jetBrainsMono.variable} ${amaticSC.variable} ${kalam.variable} grid grid-rows-[auto_1fr_auto] overflow-y-scroll bg-[#F7F7F7] pb-15 font-inter antialiased md:pb-0 dark:bg-background-dark`}
       >
         {/*  <LenisInit /> */}
-        <PageTransition />
         <Header />
         <main className="relative row-start-2 min-h-dvh min-w-0 md:min-h-max">
           {children}
         </main>
         <SiteFooter />
+        <PageTransition />
         {process.env.NODE_ENV === "production" && (
           <Script
             data-cf-beacon='{"token": "a01a229b64994eb891953c8b0dda26fd"}'
